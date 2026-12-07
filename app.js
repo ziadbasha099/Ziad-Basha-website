@@ -145,6 +145,7 @@ const translations = {
     w6_t:"Color palettes",
     w6_d:"موقع يساعدك على اختيار الألوان المناسبة لتصاميمك مع قاعدة توزيع الألوان (٦٠٪ ، ٣٠٪ ، ١٠٪) مع صور معاينة ونسخ أكواد الألوان.",
 
+    w6_t:"طيف - أنماط الألوان",
     w6_problem:"اختيار ألوان متناسقة للتصميم أمر صعب على كثيرين، وغالباً تبدو النتيجة مزدحمة أو غير متوازنة لعدم معرفة كيف تُوزَّع الألوان بين الأساسي والثانوي واللون المميز.",
     w6_solution_intro:"أداة تبسّط اختيار الألوان وتطبيقها:",
     w6_sol1:"لوحات ألوان مع قاعدة التوزيع ٦٠٪ و٣٠٪ و١٠٪ لتحقيق توازن بصري.",
@@ -296,7 +297,7 @@ const translations = {
     // داخل en:
     w1_github:"Code on GitHub",
     w6_cat:"Design tool / web app",
-    w6_t:"Color palettes",
+    w6_t:"Taif - Color palettes",
     w6_d:"A website that helps you pick the right colors for your designs using the 60-30-10 color rule, with preview images and one-click color code copying.",
 
     w6_problem:"Choosing harmonious colors is hard for many people, and results often look crowded or unbalanced because it's unclear how to split colors between primary, secondary and accent.",
