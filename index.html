@@ -10,7 +10,7 @@
 
   gtag('config', 'G-9M1Q1QZ8LZ');
 </script>
-  
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ziad Basha — Full Stack Web Developer</title>
@@ -24,7 +24,7 @@
 <link rel="icon" type="image/svg+xml" href="ziadbasha_logo.jpg">
 <link rel="apple-touch-icon" sizes="180x180" href="ziadbasha_logo.jpg">
 <meta property="og:image" content="https://ziad-basha-website.vercel.app/ziadbasha_logo.jpg" />
-  
+
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -67,7 +67,7 @@
     <div class="hero-role"><span class="mono" data-i18n="hero_prefix">// </span><span id="role-text" class="mono"></span></div>
     <div class="hero-cta">
       <a href="#work" class="btn btn-primary" data-i18n="hero_cta1">شاهد أعمالي</a>
-      <a href="project-data.html" 
+      <a href="project-data.html"
       class="btn btn-ghost" data-i18n="hero_cta2">ابنِ موقعك 🌱</a>
     </div>
   </div>
@@ -213,7 +213,7 @@
         <div class="skill-pill"><span class="lvl"></span>UI / UX</div>
         <div class="skill-pill"><span class="lvl"></span>3D websites</div>
       </div>
-      
+
     </div>
   </section>
 
@@ -248,7 +248,7 @@
       <h2 class="section-title reveal" data-i18n="work_title">مشاريع أفخر بها</h2>
       <div class="work-grid reveal-stagger">
 
-        <!-- 1 · مسودة (البطاقة الوحيدة التي بها زر GitHub) -->
+        <!-- 1 · مسودة (يحتوي على زر GitHub) -->
         <article class="work-card work-card--featured glass">
           <div class="work-thumb has-preview">
             <span class="glyph">Aa</span>
@@ -290,7 +290,48 @@
           </div>
         </article>
 
-        <!-- 2 · المتحف المصري الكبير -->
+        <!-- 2 · طيف للألوان (Color palettes) — moved up; has a GitHub button like card 1 -->
+        <article class="work-card glass">
+          <div class="work-thumb has-preview">
+            <span class="glyph">◑</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fcolor-palettes-seven.vercel.app%2F?w=900" alt="معاينة موقع طيف للألوان" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="work-body">
+            <div class="cat mono" data-i18n="w6_cat">أداة تصميم / تطبيق ويب</div>
+            <h3>
+              <a class="work-link" href="https://color-palettes-seven.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w6_t">طيف للألوان</a>
+            </h3>
+            <p data-i18n="w6_d">موقع يساعدك على اختيار الألوان المناسبة لتصاميمك مع قاعدة توزيع الألوان (٦٠٪ ، ٣٠٪ ، ١٠٪) مع صور معاينة ونسخ أكواد الألوان.</p>
+            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
+            <div class="work-details" id="w6Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w6_problem">اختيار ألوان متناسقة للتصميم أمر صعب على كثيرين، وغالباً تبدو النتيجة مزدحمة أو غير متوازنة لعدم معرفة كيف تُوزَّع الألوان بين الأساسي والثانوي واللون المميز.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w6_solution_intro">أداة تبسّط اختيار الألوان وتطبيقها:</span></p>
+              <ol>
+                <li data-i18n="w6_sol1">لوحات ألوان مع قاعدة التوزيع ٦٠٪ و٣٠٪ و١٠٪ لتحقيق توازن بصري.</li>
+                <li data-i18n="w6_sol2">صور معاينة توضح شكل الألوان داخل التصميم، مع نسخ أكواد الألوان بنقرة واحدة.</li>
+              </ol>
+            </div>
+            <button type="button" class="work-more" aria-controls="w6Details" aria-expanded="false" hidden>
+              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
+              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
+              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
+            <ul class="work-tools" aria-label="Tools">
+              <li class="tool-tag">HTML</li>
+              <li class="tool-tag">CSS</li>
+              <li class="tool-tag">JavaScript</li>
+            </ul>
+            <div class="work-actions">
+              <a class="btn btn-github btn-sm" href="https://github.com/ziadbasha099/Color-palettes" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="w1_github">الكود على GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 · المتحف المصري الكبير -->
         <article class="work-card glass">
           <div class="work-thumb has-preview">
             <span class="glyph">◐</span>
@@ -321,42 +362,6 @@
               <li class="tool-tag">HTML</li>
               <li class="tool-tag">CSS</li>
               <li class="tool-tag">JavaScript</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- 3 · عطور -->
-        <article class="work-card glass">
-          <div class="work-thumb has-preview">
-            <span class="glyph">✦</span>
-            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Frose-parfum-3d-zb.vercel.app%2F?w=900" alt="معاينة موقع عطور" loading="lazy" onerror="this.remove()">
-          </div>
-          <div class="work-body">
-            <div class="cat mono" data-i18n="w3_cat">موقع ثلاثي الأبعاد</div>
-            <h3>
-              <a class="work-link" href="https://rose-parfum-3d-zb.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w3_t">موقع عطور</a>
-            </h3>
-            <p data-i18n="w3_d">موقع عطور تفاعلي ثلاثي الأبعاد</p>
-            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
-            <div class="work-details" id="w3Details">
-              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w3_problem">الاعتماد على الصور الثابتة في عرض العطور لا ينقل للعميل إحساساً حقيقياً بشكل الزجاجة وتفاصيلها البصرية قبل الشراء أو التفاعل.</span></p>
-              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w3_solution_intro">تجربة تفاعلية ثلاثية الأبعاد لعرض العطور:</span></p>
-              <ol>
-                <li data-i18n="w3_sol1">تدوير ومعاينة العطر ثلاثي الأبعاد لتفقد تفاصيل التصميم عن قرب.</li>
-                <li data-i18n="w3_sol2">واجهة تفاعلية حديثة تجعل استعراض المنتج أكثر جاذبية.</li>
-              </ol>
-            </div>
-            <button type="button" class="work-more" aria-controls="w3Details" aria-expanded="false" hidden>
-              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
-              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
-              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-            </button>
-            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
-            <ul class="work-tools" aria-label="Tools">
-              <li class="tool-tag">HTML</li>
-              <li class="tool-tag">CSS</li>
-              <li class="tool-tag">JavaScript</li>
-              <li class="tool-tag">Three.js</li>
             </ul>
           </div>
         </article>
@@ -433,28 +438,28 @@
           </div>
         </article>
 
-      <!-- 6 · Color palettes -->
+        <!-- 6 · عطور — moved to the end -->
         <article class="work-card glass">
           <div class="work-thumb has-preview">
-            <span class="glyph">◑</span>
-            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fcolor-palettes-seven.vercel.app%2F?w=900" alt="معاينة موقع Color palettes" loading="lazy" onerror="this.remove()">
+            <span class="glyph">✦</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Frose-parfum-3d-zb.vercel.app%2F?w=900" alt="معاينة موقع عطور" loading="lazy" onerror="this.remove()">
           </div>
           <div class="work-body">
-            <div class="cat mono" data-i18n="w6_cat">أداة تصميم / تطبيق ويب</div>
+            <div class="cat mono" data-i18n="w3_cat">موقع ثلاثي الأبعاد</div>
             <h3>
-              <a class="work-link" href="https://color-palettes-seven.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w6_t">Color palettes</a>
+              <a class="work-link" href="https://rose-parfum-3d-zb.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w3_t">موقع عطور</a>
             </h3>
-            <p data-i18n="w6_d">موقع يساعدك على اختيار الألوان المناسبة لتصاميمك مع قاعدة توزيع الألوان (٦٠٪ ، ٣٠٪ ، ١٠٪) مع صور معاينة ونسخ أكواد الألوان.</p>
+            <p data-i18n="w3_d">موقع عطور تفاعلي ثلاثي الأبعاد</p>
             <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
-            <div class="work-details" id="w6Details">
-              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w6_problem">اختيار ألوان متناسقة للتصميم أمر صعب على كثيرين، وغالباً تبدو النتيجة مزدحمة أو غير متوازنة لعدم معرفة كيف تُوزَّع الألوان بين الأساسي والثانوي واللون المميز.</span></p>
-              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w6_solution_intro">أداة تبسّط اختيار الألوان وتطبيقها:</span></p>
+            <div class="work-details" id="w3Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w3_problem">الاعتماد على الصور الثابتة في عرض العطور لا ينقل للعميل إحساساً حقيقياً بشكل الزجاجة وتفاصيلها البصرية قبل الشراء أو التفاعل.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w3_solution_intro">تجربة تفاعلية ثلاثية الأبعاد لعرض العطور:</span></p>
               <ol>
-                <li data-i18n="w6_sol1">لوحات ألوان مع قاعدة التوزيع ٦٠٪ و٣٠٪ و١٠٪ لتحقيق توازن بصري.</li>
-                <li data-i18n="w6_sol2">صور معاينة توضح شكل الألوان داخل التصميم، مع نسخ أكواد الألوان بنقرة واحدة.</li>
+                <li data-i18n="w3_sol1">تدوير ومعاينة العطر ثلاثي الأبعاد لتفقد تفاصيل التصميم عن قرب.</li>
+                <li data-i18n="w3_sol2">واجهة تفاعلية حديثة تجعل استعراض المنتج أكثر جاذبية.</li>
               </ol>
             </div>
-            <button type="button" class="work-more" aria-controls="w6Details" aria-expanded="false" hidden>
+            <button type="button" class="work-more" aria-controls="w3Details" aria-expanded="false" hidden>
               <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
               <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
               <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
@@ -464,6 +469,7 @@
               <li class="tool-tag">HTML</li>
               <li class="tool-tag">CSS</li>
               <li class="tool-tag">JavaScript</li>
+              <li class="tool-tag">Three.js</li>
             </ul>
           </div>
         </article>
