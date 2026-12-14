@@ -1,0 +1,56 @@
+/* ▼▼▼ FLOATING-CTA START — الزر العائم نحو cinematic.html ▼▼▼ */
+.fab-cine{
+  --fab-delay:1.2s;
+  position:fixed;bottom:28px;inset-inline-start:28px;z-index:90;
+  display:inline-flex;align-items:center;gap:10px;padding:8px 20px 8px 8px;border-radius:100px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#04121f;
+  font-weight:700;font-size:.92rem;line-height:1;
+  box-shadow:0 12px 34px -10px rgba(var(--accent-rgb),.85);
+  opacity:0;animation:fab-in .8s var(--fab-delay) var(--ease) forwards, fab-float 4.2s calc(var(--fab-delay) + .8s) ease-in-out infinite;
+  transition:box-shadow .3s var(--ease), filter .3s;
+}
+html[lang="ar"] .fab-cine{font-family:var(--font-ar);padding:8px 8px 8px 20px;}
+/* Hold still while someone aims at it: running entrance, paused float */
+.fab-cine:hover,.fab-cine:focus-visible{animation-play-state:running,paused;}
+.fab-cine:hover{filter:brightness(1.08);box-shadow:0 16px 40px -8px rgba(var(--accent-rgb),1);}
+.fab-cine:focus-visible{outline:2px solid #fff;outline-offset:3px;}
+
+.fab-cine__icon{
+  position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:#04121f;color:var(--accent-2);
+}
+.fab-cine__icon svg{transform:translateX(1px);}
+html[dir="rtl"] .fab-cine__icon svg{transform:scaleX(-1) translateX(1px);} /* play arrow points toward reading direction */
+.fab-cine__icon::after{ /* soft pulse ring: transform and opacity only */
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  border:2px solid var(--accent-2);animation:fab-ring 2.6s ease-out infinite -1s;
+}
+.fab-cine::before{ /* slow shimmer sweep across the button */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;overflow:hidden;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
+  background-size:250% 100%;background-position:150% 0;animation:fab-shimmer 5s ease-in-out infinite 2.5s;
+  mix-blend-mode:soft-light;
+}
+
+@keyframes fab-in{from{opacity:0;transform:translateY(24px) scale(.9);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes fab-float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes fab-ring{0%{opacity:.8;transform:scale(1);}80%,100%{opacity:0;transform:scale(1.7);}}
+@keyframes fab-shimmer{0%,60%{background-position:150% 0;}100%{background-position:-50% 0;}}
+
+/* Keep it clear of the footer chrome and fit narrow screens */
+@media (max-width:640px){
+  .fab-cine{bottom:20px;inset-inline-start:16px;font-size:.84rem;}
+  .fab-cine__icon{width:34px;height:34px;}
+  body:has(.fab-cine) .scroll-cue{display:none;} /* the old hero's cue would sit under the button */
+}
+@media (max-width:380px){.fab-cine__label{display:none;} .fab-cine{padding:6px;}}
+@media (pointer:coarse){.fab-cine{min-height:44px;}}
+
+/* Weak devices: keep the button, drop the continuous effects */
+html[data-perf="lite"] .fab-cine::before,
+html[data-perf="lite"] .fab-cine__icon::after{animation:none;opacity:0;}
+@media (prefers-reduced-motion: reduce){
+  .fab-cine{animation:none;opacity:1;}
+  .fab-cine::before,.fab-cine__icon::after{animation:none;opacity:0;}
+}
+/* ▲▲▲ FLOATING-CTA END ▲▲▲ */

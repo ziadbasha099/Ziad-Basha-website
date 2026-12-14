@@ -1,0 +1,148 @@
+/* ▼▼▼ CINE-HERO START — الهيرو السينمائي (cine-hero.js). لا يلمس .hero القديم المستخدم في project-data.html ▼▼▼ */
+
+/* ---------- Tokens ---------- */
+.cine{
+  --cine-stage-bg:#060c16;                  /* tinted toward the footage, never pure black */
+  --cine-frame-top:clamp(76px,14svh,140px); /* where the scene sits on portrait screens */
+  --cine-frame-height:78vw;                 /* portrait scene box: crops 14% off each side, name and boxes stay centered */
+  --cine-tshadow:0 1px 2px rgba(5,8,14,.95),0 3px 12px rgba(5,8,14,.78),0 10px 44px rgba(5,8,14,.8);
+  position:relative;background:var(--bg);
+  padding:0; /* style.css gives every <section> vertical padding, which would push the pinned stage down */
+}
+
+/* ---------- Pinned stage ---------- */
+.cine-stage{
+  position:relative;height:100vh;height:100svh;overflow:hidden;isolation:isolate;
+  background:var(--cine-stage-bg);
+}
+.cine.is-scrub{
+  height:calc(100vh * (1 + var(--cine-scrub,7) + var(--cine-hold,1)));
+  height:calc(100svh * (1 + var(--cine-scrub,7) + var(--cine-hold,1)));
+}
+.cine.is-scrub .cine-stage{position:sticky;top:0;}
+
+/* ---------- Footage: still poster underneath, canvas on top ---------- */
+.cine-media{position:absolute;inset:0;}
+.cine-poster,.cine-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+.cine-poster{object-fit:cover;object-position:50% 30%;}
+.cine-canvas{opacity:0;transition:opacity .5s var(--ease);transform:translateZ(0);}
+.cine.is-ready .cine-canvas{opacity:1;}
+
+/* ---------- Scrims: keep text readable over live footage ---------- */
+.cine-scrim{position:absolute;inset:0;pointer-events:none;}
+.cine-scrim--base{background:radial-gradient(ellipse 120% 90% at 50% 45%,rgba(6,12,22,0) 40%,rgba(6,12,22,.5) 100%);}
+.cine-scrim--top{background:linear-gradient(180deg,rgba(6,12,22,.68) 0,rgba(6,12,22,0) 24%);}
+.cine-scrim--end{
+  background:linear-gradient(0deg,rgba(6,12,22,.9) 0,rgba(6,12,22,.55) 14%,rgba(6,12,22,0) 36%);
+  opacity:var(--final,1);
+}
+
+/* ---------- Captions: one entrance per beat, echoing the footage ---------- */
+.cine-cap{
+  position:absolute;inset-inline:0;bottom:12svh;isolation:isolate;
+  padding:0 clamp(20px,5vw,64px);text-align:center;color:#fff;
+  text-shadow:var(--cine-tshadow);pointer-events:none;will-change:opacity;
+}
+.cine-cap.is-off{visibility:hidden;}
+.cine-cap::before{ /* per-band scrim: deepens while this caption is assembling */
+  content:"";position:absolute;inset:-34% -8% -44%;z-index:-1;pointer-events:none;
+  opacity:calc(.25 + .75*var(--k,0));
+  background:radial-gradient(ellipse 62% 60% at 50% 56%,rgba(5,8,14,.66) 0,rgba(5,8,14,.44) 46%,rgba(5,8,14,0) 76%);
+}
+.cap-title{
+  margin:0;font-family:var(--font-ar);font-weight:900;
+  font-size:clamp(2rem,5.6vw,4.8rem);line-height:1.3;
+}
+html[lang="en"] .cap-title{font-family:var(--font-display);font-weight:700;letter-spacing:-.02em;line-height:1.12;}
+.cap-sub{
+  --sk:clamp(0,(var(--k,0) - .35)*3,1);
+  margin:14px auto 0;max-width:36ch;font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.8;color:#E6F0FA;
+  opacity:var(--sk);transform:translateY(calc((1 - var(--sk))*14px));
+}
+html[lang="ar"] .cap-sub{font-family:var(--font-ar);}
+
+/* Word entrances (whole words only, Arabic letters must stay joined). Transform and opacity only. */
+.cine-cap .w{
+  display:inline-block;--kc:clamp(0,(var(--k,0) - var(--th,0))*2.8,1);opacity:var(--kc);
+}
+.cap--drift .w{transform:translateY(calc((1 - var(--kc))*-30px));}          /* falls with the meteor */
+.cap--punch .w{                                                              /* lands with the blast */
+  --ks:clamp(0,(var(--k,0) - var(--th,0) - .1)*3.2,1);
+  transform:scale(calc(.6 + .52*var(--kc) - .12*var(--ks)));
+}
+.cap--rise .w{transform:translateY(calc((1 - var(--kc))*28px));}            /* rises with the light */
+.cine-cap .em{color:var(--accent-2);}
+
+/* ---------- Final block (second 18): name is in the footage, button arrives here ---------- */
+.cine-final{
+  position:absolute;inset-inline:0;bottom:4.5svh;z-index:2;
+  display:flex;flex-direction:column-reverse;align-items:center;gap:14px;padding:0 20px;text-align:center;
+  opacity:var(--final,1);transform:translateY(calc((1 - var(--final,1))*18px));
+}
+.cine-final .eyebrow,.cine-final .hero-role{margin:0;}
+.cine-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;}
+.cine-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;}
+.cine-actions .btn{opacity:clamp(0,(var(--final,1) - .3)*2,1);}
+.cine.cine-js .cine-final{visibility:hidden;}
+.cine.cine-js .cine-final.is-visible{visibility:visible;}
+.cine.cine-js .cine-final:not(.is-live){pointer-events:none;}
+
+.cine .btn-ghost{color:#fff;border-color:rgba(255,255,255,.4);} /* the stage is always dark, even in the light theme */
+.cine-gallery{position:relative;padding:16px 34px;font-size:1.05rem;}
+.cine-gallery svg{transition:transform .35s var(--ease);}
+.cine-gallery:hover svg{transform:translateX(4px);}
+html[dir="rtl"] .cine-gallery svg{transform:scaleX(-1);}
+html[dir="rtl"] .cine-gallery:hover svg{transform:scaleX(-1) translateX(4px);}
+.cine-gallery:focus-visible,.cine-actions .btn-ghost:focus-visible{outline:2px solid var(--accent-2);outline-offset:4px;}
+.cine-gallery::after{ /* one living element: a soft halo, only while the button is live */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:0 0 0 2px rgba(var(--accent-rgb),.55);opacity:0;
+}
+.cine-final.is-live .cine-gallery::after{animation:cine-halo 3.8s ease-out infinite -1.2s;}
+@keyframes cine-halo{0%{opacity:.7;transform:scale(1);}70%,100%{opacity:0;transform:scale(1.22);}}
+
+/* ---------- Loading line (frames stream in quietly behind the page) ---------- */
+.cine-load{position:absolute;top:0;left:0;right:0;height:2px;z-index:3;pointer-events:none;direction:ltr;transition:opacity .6s var(--ease);}
+.cine-load i{display:block;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--load,0));}
+.cine-load.is-done{opacity:0;}
+
+/* ---------- Utilities ---------- */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}
+.skip-link{
+  position:fixed;top:10px;inset-inline-start:10px;z-index:200;padding:10px 16px;border-radius:10px;
+  background:var(--accent);color:#04121f;font-weight:700;transform:translateY(-200%);transition:transform .25s var(--ease);
+}
+.skip-link:focus{transform:translateY(0);}
+
+/* ---------- Static hero (reduced motion / data saver / script failure) ---------- */
+.cine.is-static .cine-cap,.cine.is-static .scroll-cue{display:none;}
+.cine.is-static .cine-canvas{transition:none;}
+
+/* ---------- Portrait screens: the scene sits in a framed box at the top, text below it ---------- */
+@media (max-aspect-ratio: 23/20){
+  .cine-media{
+    inset:auto;left:0;right:0;top:var(--cine-frame-top);height:var(--cine-frame-height);
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);
+    mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);
+  }
+  .cine-poster{object-position:50% 50%;}
+  .cine-scrim--end,.cine-scrim--base{display:none;}
+  .cine-cap,.cine-final{top:calc(var(--cine-frame-top) + var(--cine-frame-height) + 18px);bottom:auto;}
+  .cine-final{flex-direction:column;gap:18px;}
+  .cine-cap::before{display:none;}
+}
+
+/* ---------- Small touches ---------- */
+@media (pointer:coarse){
+  .cine .btn{min-height:44px;justify-content:center;}
+}
+@media (max-height:560px){
+  .cine .scroll-cue{display:none;}
+  .cine-final{bottom:3svh;gap:8px;}
+}
+@media (prefers-reduced-motion: reduce){
+  .cine-canvas{transition:none;}
+  .cine-final.is-live .cine-gallery::after{animation:none;}
+}
+
+/* ▲▲▲ CINE-HERO END ▲▲▲ */

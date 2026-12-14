@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9M1Q1QZ8LZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9M1Q1QZ8LZ');
+</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziad Basha — Full Stack Web Developer</title>
+
+<!-- Must run before first paint: flags weak devices so heavy effects are skipped -->
+<script src="performance.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Tajawal:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" type="image/svg+xml" href="ziadbasha_logo.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="ziadbasha_logo.jpg">
+<meta property="og:image" content="https://ziad-basha-website.vercel.app/ziadbasha_logo.jpg" />
+
+<link rel="preload" as="image" href="frames/f0001.webp" type="image/webp" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cine-hero.css">
+</head>
+<body>
+<a class="skip-link" href="#why-us" data-i18n="skip">تخطَّ إلى المحتوى</a>
+
+<div id="glow"></div>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo"><span class="dot"></span>Ziad Basha</a>
+      <ul class="nav-links">
+        <!-- ▼▼▼ WHY-US START (1/3) رابط القائمة | nav link: احذف هذا الجزء لإزالة الرابط ▼▼▼ -->
+        <li><a href="#why-us" data-i18n="nav_why">ما يميزني</a></li>
+        <!-- ▲▲▲ WHY-US END (1/3) رابط القائمة | nav link ▲▲▲ -->
+        <li><a href="#about" data-i18n="nav_about">نبذة</a></li>
+        <li><a href="#skills" data-i18n="nav_skills">المهارات</a></li>
+        <li><a href="#process" data-i18n="nav_process">أسلوب العمل</a></li>
+        <li><a href="#work" data-i18n="nav_work">الأعمال</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">تواصل</a></li>
+      </ul>
+      <div class="nav-controls">
+        <button class="icon-btn mono" id="langToggle" title="Language">EN</button>
+        <button class="icon-btn" id="themeToggle" title="Theme">
+          <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ▼▼▼ CINE-HERO START | الهيرو السينمائي: إطارات محمّلة مسبقًا تتحرك مع التمرير. احذف START..END وأعد <section class="hero"> القديم لإزالته ▼▼▼ -->
+<section class="cine" id="top" data-cine data-frame-dir="frames/" data-frame-count="216" data-duration="18" style="--cine-scrub:7;--cine-hold:1">
+  <div class="cine-stage" data-cine-stage>
+
+    <div class="cine-media">
+      <img class="cine-poster" data-cine-poster src="frames/f0001.webp" alt="" width="852" height="480" fetchpriority="high" decoding="async">
+      <canvas class="cine-canvas" data-cine-canvas aria-hidden="true"></canvas>
+    </div>
+
+    <div class="cine-scrim cine-scrim--base" aria-hidden="true"></div>
+    <div class="cine-scrim cine-scrim--top" aria-hidden="true"></div>
+    <div class="cine-scrim cine-scrim--end" aria-hidden="true"></div>
+
+    <h1 class="sr-only">زياد باشا | Ziad Basha — Full Stack Web Developer</h1>
+
+    <!-- 1 · الثواني 0-3.6: النيزك يسقط (الكلمات تنزل معه) -->
+    <div class="cine-cap cap--drift" data-band data-start="0" data-end="0.2" data-hold-start data-intro>
+      <h2 class="cap-title" data-i18n="cine_c1_t">كل مشروع يبدأ بفكرة</h2>
+      <p class="cap-sub" data-i18n="cine_c1_s">تسقط فجأة، ولا تترك لك خيارًا إلا أن تبنيها.</p>
+    </div>
+
+    <!-- 2 · الثواني 4-8: الانفجار (الكلمات تضرب وتستقر) -->
+    <div class="cine-cap cap--punch" data-band data-start="0.22" data-end="0.46">
+      <h2 class="cap-title" data-i18n="cine_c2_t">نكسر المألوف</h2>
+      <p class="cap-sub" data-i18n="cine_c2_s">نحفر في الفوضى حتى نصل إلى الجوهر.</p>
+    </div>
+
+    <!-- 3 · الثواني 9-14: الصندوقان يُفتحان على «طيف» و«مسودة» (الكلمات تصعد) -->
+    <div class="cine-cap cap--rise" data-band data-start="0.5" data-end="0.8">
+      <h2 class="cap-title" data-i18n="cine_c3_t" data-em-last>فتصير منتجًا حيًّا</h2>
+      <p class="cap-sub" data-i18n="cine_c3_s">طيف، مسودة، وأفكار أخرى صارت مواقع يستخدمها الناس.</p>
+    </div>
+
+    <!-- الثانية 18: يظهر الاسم والشعارات في الفيديو ويظهر زر معرض الأعمال -->
+    <div class="cine-final" data-cine-final>
+      <div class="cine-meta">
+        <div class="eyebrow"><span class="blink"></span><span data-i18n="hero_eyebrow">متاح لمشاريع جديدة</span></div>
+        <div class="hero-role"><span class="mono" data-i18n="hero_prefix">// </span><span id="role-text" class="mono"></span></div>
+      </div>
+      <div class="cine-actions">
+        <a href="#work" class="btn btn-primary cine-gallery" data-cine-gallery>
+          <span data-i18n="cine_gallery">اذهب إلى معرض الأعمال</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="project-data.html" class="btn btn-ghost" data-i18n="hero_cta2">ابنِ موقعك 🌱</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue" data-cine-cue><span data-i18n="scroll">مرّر للأسفل</span>
+      <svg width="14" height="18" viewBox="0 0 14 18" fill="none" aria-hidden="true"><path d="M7 1v15M1 10l6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+
+    <div class="cine-load" data-cine-load aria-hidden="true"><i></i></div>
+  </div>
+</section>
+<!-- ▲▲▲ CINE-HERO END ▲▲▲ -->
+
+<main>
+  <!-- ▼▼▼ WHY-US START (2/3) قسم ما يميزنا | section: احذف كل ما بين START و END لإزالة القسم ▼▼▼ -->
+  <section id="why-us">
+    <!-- Decorative background: soft moving blobs + faint grid -->
+    <div class="why-bg" aria-hidden="true">
+      <span class="why-blob why-blob--one"></span>
+      <span class="why-blob why-blob--two"></span>
+    </div>
+
+    <div class="wrap">
+      <div class="section-tag" data-i18n="why_tag">ما يميزني</div>
+      <h2 class="section-title why-title" data-i18n="why_title">أربعة أسباب تجعل تجربتك أبسط وأسرع</h2>
+      <p class="section-sub reveal" data-i18n="why_sub">من أول رسالة حتى تسليم موقعك، كل خطوة مصممة لتوفّر عليك الوقت والجهد والتعقيد.</p>
+
+      <div class="why-grid">
+
+        <!-- 01 · Lower price -->
+        <article class="why-card glass" style="--card-index:0">
+          <div class="why-visual why-visual--price">
+            <div class="why-price">
+              <span class="why-price-from" data-i18n="why_price_from">يبدأ من</span>
+              <b class="why-counter" data-count-to="300">٣٠٠</b>
+              <span class="why-price-unit" data-i18n="why_price_unit">ج.م</span>
+            </div>
+            <div class="why-bars" aria-hidden="true">
+              <div class="why-bar-row">
+                <span data-i18n="why_bar_others">المنافسون</span>
+                <div class="why-bar"><i style="--fill:92%"></i></div>
+              </div>
+              <div class="why-bar-row">
+                <span data-i18n="why_bar_us">أنا</span>
+                <div class="why-bar why-bar--us"><i style="--fill:38%"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="why-body">
+            <span class="why-index">01</span>
+            <h3 data-i18n="why1_t">سعر أقل من المنافسين</h3>
+            <p data-i18n="why1_d">أسعار تنافسية بأقل تكلفة ممكنة، ويصلك السعر النهائي واضحاً قبل أن أبدأ العمل.</p>
+          </div>
+        </article>
+
+        <!-- 02 · Easy to work with -->
+        <article class="why-card glass" style="--card-index:1">
+          <div class="why-visual" aria-hidden="true">
+            <div class="mini-form">
+              <span class="mini-field" style="--step:0;--fill:72%"></span>
+              <span class="mini-field" style="--step:1;--fill:92%"></span>
+              <span class="mini-field" style="--step:2;--fill:58%"></span>
+              <span class="mini-submit" style="--step:3">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg>
+              </span>
+            </div>
+          </div>
+          <div class="why-body">
+            <span class="why-index">02</span>
+            <h3 data-i18n="why2_t">سهولة في التعامل</h3>
+            <p data-i18n="why2_d">صفحة إدخال بيانات واحدة وواضحة بدلاً من محادثات كثيرة ورسائل متبادلة. تملأ النموذج مرة واحدة وأبدأ العمل.</p>
+          </div>
+        </article>
+
+        <!-- 03 · No heavy technical talk -->
+        <article class="why-card glass" style="--card-index:2">
+          <div class="why-visual why-visual--jargon" aria-hidden="true">
+            <span class="jargon-chip" style="--step:0">API</span>
+            <span class="jargon-chip" style="--step:1">DNS</span>
+            <span class="jargon-chip" style="--step:2">SSL</span>
+            <span class="jargon-chip" style="--step:3">CDN</span>
+            <span class="jargon-ok" style="--step:4">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              <span data-i18n="why3_badge">بسيط وواضح</span>
+            </span>
+          </div>
+          <div class="why-body">
+            <span class="why-index">03</span>
+            <h3 data-i18n="why3_t">بدون تفاصيل تقنية معقدة</h3>
+            <p data-i18n="why3_d">لا حاجة لفهم المصطلحات التقنية؛ أتولى الجانب التقني، وتركّز أنت على فكرتك ومحتواك.</p>
+          </div>
+        </article>
+
+        <!-- 04 · Record time -->
+        <article class="why-card glass" style="--card-index:3">
+          <div class="why-visual" aria-hidden="true">
+            <ol class="mini-timeline">
+              <li style="--step:0"><i></i><span data-i18n="why_stage1">الخطة</span></li>
+              <li style="--step:1"><i></i><span>MVP</span></li>
+              <li style="--step:2"><i></i><span data-i18n="why_stage3">الموقع النهائي</span></li>
+            </ol>
+          </div>
+          <div class="why-body">
+            <span class="why-index">04</span>
+            <h3 data-i18n="why4_t">موقعك في وقت قياسي</h3>
+            <p data-i18n="why4_d">من الفكرة إلى موقع جاهز في وقت قياسي، عبر ثلاث مراحل واضحة: الخطة، ثم MVP، ثم الموقع النهائي.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  <!-- ▲▲▲ WHY-US END (2/3) قسم ما يميزنا | section ▲▲▲ -->
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="about_tag">من أنا</div>
+      <h2 class="section-title reveal" data-i18n="about_title">مصمم يهتم بالتفاصيل الصغيرة التي تصنع فرقاً كبيراً</h2>
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="ring"></div>
+          <span class="initials">ZB</span>
+        </div>
+        <div class="about-text">
+          <p class="reveal" data-i18n="about_p1">مصمم ومطوّر مواقع إلكترونية، أعمل على تحويل الأفكار إلى تجارب رقمية بصرية واضحة وسريعة الاستجابة. أومن بأن التصميم الجيد هو الذي يُفهم دون شرح.</p>
+          <p class="reveal" data-i18n="about_p2">على مدار السنوات الماضية عملت مع شركات ناشئة وأفراد على بناء مواقع تجمع بين الجمال البصري والأداء التقني، من الفكرة الأولى حتى الإطلاق.</p>
+          <div class="stats reveal-stagger">
+            <div class="stat"><b>2+</b><span data-i18n="stat1">سنوات خبرة</span></div>
+            <div class="stat"><b>5+</b><span data-i18n="stat2">مشروع مُنجز</span></div>
+            <div class="stat"><b>3</b><span data-i18n="stat3">عميل سعيد</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="skills_tag">الأدوات</div>
+      <h2 class="section-title reveal" data-i18n="skills_title">التقنيات التي أستخدمها يومياً</h2>
+      <div class="skills-grid reveal-stagger">
+        <div class="skill-pill"><span class="lvl"></span>HTML / CSS</div>
+        <div class="skill-pill"><span class="lvl"></span>JavaScript</div>
+        <div class="skill-pill"><span class="lvl"></span>Claude</div>
+        <div class="skill-pill"><span class="lvl"></span>Google Stitch</div>
+        <div class="skill-pill"><span class="lvl"></span>Firebase</div>
+        <div class="skill-pill"><span class="lvl"></span>Python</div>
+        <div class="skill-pill"><span class="lvl"></span>UI / UX</div>
+        <div class="skill-pill"><span class="lvl"></span>3D websites</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="process_tag">أسلوب العمل</div>
+      <h2 class="section-title reveal" data-i18n="process_title">من الفكرة إلى موقع جاهز، بأربع خطوات</h2>
+      <div class="process-list">
+        <div class="process-item reveal">
+          <div class="process-num mono">01</div>
+          <div><h3 data-i18n="p1_t">الاكتشاف</h3><p data-i18n="p1_d">أبدأ بفهم أهدافك وجمهورك المستهدف قبل رسم أي خط.</p></div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-num mono">02</div>
+          <div><h3 data-i18n="p2_t">التصميم</h3><p data-i18n="p2_d">بناء واجهات واضحة ومتناسقة تعكس هوية علامتك التجارية.</p></div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-num mono">03</div>
+          <div><h3 data-i18n="p3_t">التطوير</h3><p data-i18n="p3_d">تحويل التصميم إلى موقع سريع ومتجاوب يعمل على كل الأجهزة.</p></div>
+        </div>
+        <div class="process-item reveal">
+          <div class="process-num mono">04</div>
+          <div><h3 data-i18n="p4_t">الإطلاق</h3><p data-i18n="p4_d">اختبار شامل ثم إطلاق الموقع مع متابعة ودعم بعد التسليم.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-tag" data-i18n="work_tag">أعمال مختارة</div>
+      <h2 class="section-title reveal" data-i18n="work_title">مشاريع أفخر بها</h2>
+      <div class="work-grid reveal-stagger">
+
+        <!-- 1 · مسودة (يحتوي على زر GitHub) -->
+        <article class="work-card work-card--featured glass">
+          <div class="work-thumb has-preview">
+            <span class="glyph">Aa</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmoswada-edu.vercel.app%2F?w=900" alt="معاينة موقع مسودة" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="work-body">
+            <div class="cat mono" data-i18n="w1_cat">موقع تعليمي / تطبيق ويب</div>
+            <h3>
+              <a class="work-link" href="https://moswada-edu.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w1_t">موقع مسودة التعليمي</a>
+            </h3>
+            <p data-i18n="w1_d">موقع تعليمي تفاعلي بتصميم بسيط وسريع.</p>
+            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
+            <div class="work-details" id="w1Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w1_problem">التشتت الناتج عن خوارزميات يوتيوب، وضياع وقت الطلاب في البحث عن الملخصات والمواقع التعليمية.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w1_solution_intro">موقع يوفّر:</span></p>
+              <ol>
+                <li data-i18n="w1_sol1">مكان تضع فيه فيديوهاتك لمشاهدتها مباشرة.</li>
+                <li data-i18n="w1_sol2">مكتبة منظمة ومجانية من الملخصات والمواقع التعليمية.</li>
+              </ol>
+            </div>
+            <button type="button" class="work-more" aria-controls="w1Details" aria-expanded="false" hidden>
+              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
+              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
+              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
+            <ul class="work-tools" aria-label="Tools">
+              <li class="tool-tag">HTML</li>
+              <li class="tool-tag">CSS</li>
+              <li class="tool-tag">JavaScript</li>
+              <li class="tool-tag">Firebase</li>
+            </ul>
+            <div class="work-actions">
+              <a class="btn btn-github btn-sm" href="https://github.com/ziadbasha099/moswada-edu" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="w1_github">الكود على GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 · طيف للألوان (Color palettes) — moved up; has a GitHub button like card 1 -->
+        <article class="work-card glass">
+          <div class="work-thumb has-preview">
+            <span class="glyph">◑</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fcolor-palettes-seven.vercel.app%2F?w=900" alt="معاينة موقع طيف للألوان" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="work-body">
+            <div class="cat mono" data-i18n="w6_cat">أداة تصميم / تطبيق ويب</div>
+            <h3>
+              <a class="work-link" href="https://color-palettes-seven.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w6_t">طيف للألوان</a>
+            </h3>
+            <p data-i18n="w6_d">موقع يساعدك على اختيار الألوان المناسبة لتصاميمك مع قاعدة توزيع الألوان (٦٠٪ ، ٣٠٪ ، ١٠٪) مع صور معاينة ونسخ أكواد الألوان.</p>
+            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
+            <div class="work-details" id="w6Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w6_problem">اختيار ألوان متناسقة للتصميم أمر صعب على كثيرين، وغالباً تبدو النتيجة مزدحمة أو غير متوازنة لعدم معرفة كيف تُوزَّع الألوان بين الأساسي والثانوي واللون المميز.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w6_solution_intro">أداة تبسّط اختيار الألوان وتطبيقها:</span></p>
+              <ol>
+                <li data-i18n="w6_sol1">لوحات ألوان مع قاعدة التوزيع ٦٠٪ و٣٠٪ و١٠٪ لتحقيق توازن بصري.</li>
+                <li data-i18n="w6_sol2">صور معاينة توضح شكل الألوان داخل التصميم، مع نسخ أكواد الألوان بنقرة واحدة.</li>
+              </ol>
+            </div>
+            <button type="button" class="work-more" aria-controls="w6Details" aria-expanded="false" hidden>
+              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
+              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
+              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
+            <ul class="work-tools" aria-label="Tools">
+              <li class="tool-tag">HTML</li>
+              <li class="tool-tag">CSS</li>
+              <li class="tool-tag">JavaScript</li>
+            </ul>
+            <div class="work-actions">
+              <a class="btn btn-github btn-sm" href="https://github.com/ziadbasha099/Color-palettes" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                <span data-i18n="w1_github">الكود على GitHub</span>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 · المتحف المصري الكبير -->
+        <article class="work-card glass">
+          <div class="work-thumb has-preview">
+            <span class="glyph">◐</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fgrand-egyptian-museum-website-zb.vercel.app%2F?w=900" alt="معاينة موقع المتحف المصري الكبير" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="work-body">
+            <div class="cat mono" data-i18n="w2_cat">صفحة تعريفية</div>
+            <h3>
+              <a class="work-link" href="https://grand-egyptian-museum-website-zb.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w2_t">موقع للمتحف المصري الكبير</a>
+            </h3>
+            <p data-i18n="w2_d">موقع تعريفي يعرض بعض المعلومات والآثار في المتحف المصري الكبير.</p>
+            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
+            <div class="work-details" id="w2Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w2_problem">صعوبة حصول الزائر المهتم بالتاريخ المصري على لمحة سريعة ومنظمة عن أبرز مقتنيات وآثار المتحف المصري الكبير في مكان واحد بسيط.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w2_solution_intro">واجهة تعريفية تعرض معلومات وقطعاً أثرية مختارة بأسلوب واضح وسلس:</span></p>
+              <ol>
+                <li data-i18n="w2_sol1">استعراض أبرز المعلومات حول المتحف المصري الكبير ومقتنياته.</li>
+                <li data-i18n="w2_sol2">تجربة تصفح خفيفة وسريعة مناسبة لمختلف الأجهزة.</li>
+              </ol>
+            </div>
+            <button type="button" class="work-more" aria-controls="w2Details" aria-expanded="false" hidden>
+              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
+              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
+              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
+            <ul class="work-tools" aria-label="Tools">
+              <li class="tool-tag">HTML</li>
+              <li class="tool-tag">CSS</li>
+              <li class="tool-tag">JavaScript</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 4 · نيترو -->
+        <article class="work-card glass">
+          <div class="work-thumb has-preview">
+            <span class="glyph">✦</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fnitro-headphone.vercel.app%2F?w=900" alt="معاينة موقع سماعات" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="work-body">
+            <div class="cat mono" data-i18n="w4_cat">متجر إلكتروني · موقع شركة سماعات</div>
+            <h3>
+              <a class="work-link" href="https://nitro-headphone.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w4_t">موقع نيترو</a>
+            </h3>
+            <p data-i18n="w4_d">موقع عصري ثلاثي الأبعاد لشركة سماعات رأس</p>
+            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
+            <div class="work-details" id="w4Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w4_problem">صفحات المنتجات التقليدية لسماعات الرأس غالباً ما تكون جامدة ولا تبرز الطابع العصري وتفاصيل التصميم للشركة أو المتجر.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w4_solution_intro">موقع ثلاثي الأبعاد يعرض سماعات الرأس بأسلوب عصري:</span></p>
+              <ol>
+                <li data-i18n="w4_sol1">إبراز تصميم السماعات وهويتها البصرية عبر عرض ثلاثي الأبعاد.</li>
+                <li data-i18n="w4_sol2">تجربة عرض عصرية تساعد على تقديم المنتج بشكل جذاب ومميز.</li>
+              </ol>
+            </div>
+            <button type="button" class="work-more" aria-controls="w4Details" aria-expanded="false" hidden>
+              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
+              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
+              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
+            <ul class="work-tools" aria-label="Tools">
+              <li class="tool-tag">HTML</li>
+              <li class="tool-tag">CSS</li>
+              <li class="tool-tag">JavaScript</li>
+              <li class="tool-tag">Three.js</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 5 · شركة طيران -->
+        <article class="work-card glass">
+          <div class="work-thumb has-preview">
+            <span class="glyph">✦</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fhalcyon-air-website.vercel.app%2F?w=900" alt="معاينة موقع شركة طيران" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="work-body">
+            <div class="cat mono" data-i18n="w5_cat">موقع ثلاثي الأبعاد</div>
+            <h3>
+              <a class="work-link" href="https://halcyon-air-website.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w5_t">موقع شركة طيران</a>
+            </h3>
+            <p data-i18n="w5_d">موقع شركة طيران مصرية ثلاثي الأبعاد</p>
+            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
+            <div class="work-details" id="w5Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w5_problem">تقديم هوية شركة طيران بصفحات تقليدية قد يجعل تجربة التصفح أقل إلهاماً مقارنة بطبيعة السفر والطيران.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w5_solution_intro">موقع ثلاثي الأبعاد يبرز هوية شركة طيران مصرية:</span></p>
+              <ol>
+                <li data-i18n="w5_sol1">تقديم تجربة بصرية ثلاثية الأبعاد تمنح الموقع طابعاً مميزاً.</li>
+                <li data-i18n="w5_sol2">تصميم متجاوب يوضح هوية المشروع بوضوح وسرعة.</li>
+              </ol>
+            </div>
+            <button type="button" class="work-more" aria-controls="w5Details" aria-expanded="false" hidden>
+              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
+              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
+              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
+            <ul class="work-tools" aria-label="Tools">
+              <li class="tool-tag">HTML</li>
+              <li class="tool-tag">CSS</li>
+              <li class="tool-tag">JavaScript</li>
+              <li class="tool-tag">Three.js</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- 6 · عطور — moved to the end -->
+        <article class="work-card glass">
+          <div class="work-thumb has-preview">
+            <span class="glyph">✦</span>
+            <img class="work-thumb-img" src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Frose-parfum-3d-zb.vercel.app%2F?w=900" alt="معاينة موقع عطور" loading="lazy" onerror="this.remove()">
+          </div>
+          <div class="work-body">
+            <div class="cat mono" data-i18n="w3_cat">موقع ثلاثي الأبعاد</div>
+            <h3>
+              <a class="work-link" href="https://rose-parfum-3d-zb.vercel.app/" target="_blank" rel="noopener noreferrer" data-i18n="w3_t">موقع عطور</a>
+            </h3>
+            <p data-i18n="w3_d">موقع عطور تفاعلي ثلاثي الأبعاد</p>
+            <!-- ▼▼▼ WORK-DETAILS START — problem / solution, collapsed behind a "more" button (app.js) ▼▼▼ -->
+            <div class="work-details" id="w3Details">
+              <p><strong data-i18n="w1_problem_l">المشكلة:</strong> <span data-i18n="w3_problem">الاعتماد على الصور الثابتة في عرض العطور لا ينقل للعميل إحساساً حقيقياً بشكل الزجاجة وتفاصيلها البصرية قبل الشراء أو التفاعل.</span></p>
+              <p><strong data-i18n="w1_solution_l">الحل:</strong> <span data-i18n="w3_solution_intro">تجربة تفاعلية ثلاثية الأبعاد لعرض العطور:</span></p>
+              <ol>
+                <li data-i18n="w3_sol1">تدوير ومعاينة العطر ثلاثي الأبعاد لتفقد تفاصيل التصميم عن قرب.</li>
+                <li data-i18n="w3_sol2">واجهة تفاعلية حديثة تجعل استعراض المنتج أكثر جاذبية.</li>
+              </ol>
+            </div>
+            <button type="button" class="work-more" aria-controls="w3Details" aria-expanded="false" hidden>
+              <span class="work-more__label work-more__label--more" data-i18n="more_btn">المزيد</span>
+              <span class="work-more__label work-more__label--less" data-i18n="less_btn">أقل</span>
+              <svg class="work-more__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <!-- ▲▲▲ WORK-DETAILS END ▲▲▲ -->
+            <ul class="work-tools" aria-label="Tools">
+              <li class="tool-tag">HTML</li>
+              <li class="tool-tag">CSS</li>
+              <li class="tool-tag">JavaScript</li>
+              <li class="tool-tag">Three.js</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact-box glass">
+        <h2 data-i18n="contact_title">هل لديك مشروع في ذهنك؟</h2>
+        <p data-i18n="contact_sub">راسلني وأخبرني عن فكرتك، ودعني أحوّلها إلى موقع حقيقي يليق بها.</p>
+        <div class="contact-links">
+          <a href="mailto: ziadbasha.work@gmail.com" class="btn btn-primary" data-i18n="contact_email">راسلني الآن</a>
+          <a href="https://www.linkedin.com/in/ziad-basha-b34b5735a?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="btn btn-ghost mono">LinkedIn</a>
+          <a href="https://qabilah.com/profile/ziadbasha/professional-profile" class="btn btn-ghost mono">Qabilah</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;width:100%;">
+    <span class="fmono">© 2026 Ziad Basha</span>
+    <div class="footer-socials mono">
+      <a href="https://www.facebook.com/share/1bwSuk9KUU/">Facebook</a>
+      <a href="https://www.linkedin.com/in/ziad-basha-b34b5735a?utm_source=share_via&utm_content=profile&utm_medium=member_android">LinkedIn</a>
+      <a href= "https://qabilah.com/profile/ziadbasha/professional-profile">Qabilah</a>
+      <a href="https://github.com/ziadbasha099">GitHub</a>
+      <a href="https://vm.tiktok.com/ZS9SXktWSpsrh-JXEkh/">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<!-- زر العودة للأعلى العائم -->
+<button id="scrollTopBtn" class="scroll-top-btn" title="الرجوع إلى الأعلى" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 15l-6-6-6 6"/>
+  </svg>
+</button>
+
+<!-- ▼▼▼ WHY-US START (3/3) السكربت | script: يجب أن يسبق app.js ▼▼▼ -->
+<script src="why-us.js"></script>
+<!-- ▲▲▲ WHY-US END (3/3) السكربت | script ▲▲▲ -->
+<script src="app.js"></script>
+<script src="cine-hero.js"></script>
+</body>
+</html>
