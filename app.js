@@ -428,15 +428,22 @@ if(isTouchDevice || isLiteMode){
 
 /* ============ SCROLL REVEAL ============ */
 const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(entry=>{
-    if(entry.isIntersecting){
-      entry.target.classList.add('in');
-      io.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.15, rootMargin:'0px 0px -60px 0px'});
-revealEls.forEach(el=>io.observe(el));
+/* threshold 0 (not a ratio): a tall grid can never show 15% of itself on a short phone screen.
+   Browsers without IntersectionObserver show everything immediately instead of throwing. */
+const REVEAL_ROOT_MARGIN = '0px 0px -60px 0px';
+if('IntersectionObserver' in window){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0, rootMargin:REVEAL_ROOT_MARGIN});
+  revealEls.forEach(el=>io.observe(el));
+} else {
+  revealEls.forEach(el=>el.classList.add('in'));
+}
 
 /* ============ CUSTOM SELECT (نوع الموقع) ============ */
 document.querySelectorAll('.custom-select').forEach(cs=>{
@@ -682,6 +689,114 @@ if(pdForm){
   initWorkDetails();
 })();
 /* ▲▲▲ WORK-DETAILS END ▲▲▲ */
+
+/* ▼▼▼ COMPAT-GUARD START — safety net for old phones (merged from compat-guard.js) ▼▼▼ */
+/* If an element is still hidden after entering the viewport (the observers above or in why-us.js
+   never fired), this adds `in` + `in-forced` itself. Where everything works it changes nothing.
+   Styles: the COMPAT-GUARD block at the end of style.css.
+   To remove: delete this block. */
+(() => {
+  'use strict';
+
+  /* ---------- Constants ---------- */
+  const LOG_PREFIX = '[compat-guard]';
+  const REVEAL_TARGETS_SELECTOR = '.reveal, .reveal-stagger, .why-title, .why-grid';
+  const COUNTER_SELECTOR = '.why-counter';
+  const GRID_SELECTOR = '.why-grid';
+  const CLASS_REVEALED = 'in';
+  const CLASS_FORCED = 'in-forced';
+  const VIEWPORT_ENTRY_RATIO = 0.92; // the element's top must be above 92% of the viewport height
+  const FIRST_CHECK_DELAY_MS = 600;  // lets the normal observers act first
+  const GUARD_COUNTER_LOCALES = Object.freeze({ ar: 'ar-EG', en: 'en-US' });
+  const GUARD_DEFAULT_LOCALE = 'en-US';
+
+  /* ---------- Pure helpers ---------- */
+
+  /**
+   * Whether an element's top edge has entered the viewport.
+   * @param {{top:number, bottom:number}} rect Bounding rectangle.
+   * @param {number} viewportHeight Viewport height in px.
+   * @returns {boolean} True when it should already be visible.
+   * @example hasEnteredViewport({ top: 300, bottom: 900 }, 600); // true
+   */
+  function hasEnteredViewport(rect, viewportHeight){
+    if(!rect || !Number.isFinite(viewportHeight)) return false;
+    return rect.top < viewportHeight * VIEWPORT_ENTRY_RATIO && rect.bottom > 0;
+  }
+
+  /**
+   * Counter text for a UI language; plain digits if Intl is unavailable.
+   * @param {number} value Target number.
+   * @param {string} lang UI language code.
+   * @returns {string} Localised number.
+   */
+  function formatCounter(value, lang){
+    try {
+      return new Intl.NumberFormat(GUARD_COUNTER_LOCALES[lang] ?? GUARD_DEFAULT_LOCALE).format(value);
+    } catch(error) {
+      console.warn(`${LOG_PREFIX} Intl unavailable, using plain digits:`, error);
+      return String(value);
+    }
+  }
+
+  /* ---------- DOM behaviour ---------- */
+
+  /** Shows the final counter value when the animated one never started. */
+  function settleCounters(){
+    document.querySelectorAll(COUNTER_SELECTOR).forEach(counter=>{
+      const target = Number(counter.dataset.countTo);
+      if(counter.dataset.counted === 'true' || !Number.isFinite(target)) return;
+      counter.dataset.counted = 'true';
+      counter.textContent = formatCounter(target, currentLang);
+    });
+  }
+
+  /**
+   * Forces one element visible if the original observer missed it.
+   * @param {HTMLElement} element Element to check.
+   * @returns {boolean} True when it is revealed (so it can leave the watch list).
+   */
+  function forceRevealIfNeeded(element){
+    if(element.classList.contains(CLASS_REVEALED)) return true;
+    if(!hasEnteredViewport(element.getBoundingClientRect(), window.innerHeight)) return false;
+    element.classList.add(CLASS_REVEALED, CLASS_FORCED);
+    if(element.matches(GRID_SELECTOR)) settleCounters();
+    return true;
+  }
+
+  /** Wires scroll/resize checks; no-op when there is nothing to watch. */
+  function initCompatGuard(){
+    let pending = Array.from(document.querySelectorAll(REVEAL_TARGETS_SELECTOR));
+    if(pending.length === 0) return;
+
+    let isScheduled = false;
+    const check = ()=>{
+      isScheduled = false;
+      try {
+        pending = pending.filter(element=>!forceRevealIfNeeded(element));
+      } catch(error) {
+        console.error(`${LOG_PREFIX} Check failed:`, error);
+        pending = [];
+      }
+      if(pending.length === 0){
+        window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
+      }
+    };
+    const schedule = ()=>{
+      if(isScheduled) return;
+      isScheduled = true;
+      (window.requestAnimationFrame || window.setTimeout)(check);
+    };
+
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('resize', schedule, {passive:true});
+    setTimeout(check, FIRST_CHECK_DELAY_MS);
+  }
+
+  initCompatGuard();
+})();
+/* ▲▲▲ COMPAT-GUARD END ▲▲▲ */
 
 /* ============ INIT ============ */
 applyLang('ar');
