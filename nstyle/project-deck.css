@@ -4,8 +4,26 @@
    Default (no JS, or prefers-reduced-motion): a plain grid of readable cards.
    The fan only exists when JS adds .is-fan AND the visitor has not asked for reduced motion. */
 
-/* ---------- Tokens (scoped: this section is always light, even in the dark theme) ---------- */
+/* ---------- Tokens: follow the site theme ----------
+   Dark (default): reuse the site's own tokens so the section blends with the rest of the page.
+   Light: the shadcn-style register (near-white ground, white cards, hairlines, one indigo accent). */
 .deck-section{
+  --deck-ground:var(--bg);
+  --deck-card:var(--surface);
+  --deck-ink:var(--text);
+  --deck-muted:var(--text-dim);
+  --deck-border:var(--line);
+  --deck-accent:var(--accent);
+  --deck-accent-strong:var(--accent-2);
+  --deck-on-accent:#04121f;
+  --deck-lift:0 1px 2px rgba(0,0,0,.3);
+  --deck-ease:cubic-bezier(.16,1,.3,1);
+  background:var(--deck-ground);
+  color:var(--deck-ink);
+  border-block:1px solid var(--deck-border);
+  transition:background .5s var(--deck-ease),color .5s var(--deck-ease);
+}
+html[data-theme="light"] .deck-section{
   --deck-ground:#FAFAFA;
   --deck-card:#FFFFFF;
   --deck-ink:#09090B;
@@ -13,13 +31,10 @@
   --deck-border:#E4E4E7;
   --deck-accent:#4F46E5;
   --deck-accent-strong:#4338CA;
+  --deck-on-accent:#FFFFFF;
   --deck-lift:0 1px 2px rgba(9,9,11,.04);
-  --deck-ease:cubic-bezier(.16,1,.3,1);
   --accent:var(--deck-accent);       /* recolours .section-tag from style.css */
   --accent-rgb:79,70,229;
-  background:var(--deck-ground);
-  color:var(--deck-ink);
-  border-block:1px solid var(--deck-border);
 }
 .deck-section .section-title.deck-title{font-weight:700;color:var(--deck-ink);}
 
@@ -64,20 +79,24 @@ html[dir="rtl"] .deck{--deck-dir:-1;}
   box-shadow:var(--deck-lift);
 }
 
-/* Portrait: drawn placeholder (head disc with initials + shoulders). A real <img class="deck-photo">
-   can replace the children without touching stacking, rotation or z-order. */
+/* Portrait: a live site preview (<img class="deck-photo">) over a drawn placeholder (head disc with
+   initials + shoulders). If the preview fails to load the image removes itself and the placeholder
+   shows; stacking, rotation and z-order are the same either way. */
 .deck-portrait{
   position:relative;display:grid;place-items:center;overflow:hidden;
   aspect-ratio:16/9;border-radius:12px;
-  background:color-mix(in srgb,var(--deck-disc) 8%,#fff);
+  background:color-mix(in srgb,var(--deck-disc) 10%,var(--deck-card));
   border:1px solid var(--deck-border);
 }
 .deck-portrait::after{
   content:"";position:absolute;bottom:-1px;left:50%;translate:-50% 0;
   width:56%;height:44%;border-radius:999px 999px 0 0;
-  background:color-mix(in srgb,var(--deck-disc) 18%,#fff);
+  background:color-mix(in srgb,var(--deck-disc) 22%,var(--deck-card));
 }
-.deck-photo{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;}
+.deck-photo{
+  position:absolute;inset:0;z-index:2;width:100%;height:100%;
+  object-fit:cover;object-position:top center;background:var(--deck-card);
+}
 .deck-avatar{
   position:relative;z-index:1;display:grid;place-items:center;
   width:72px;height:72px;border-radius:50%;margin-bottom:12%;
@@ -104,7 +123,7 @@ html[dir="rtl"] .deck{--deck-dir:-1;}
   transition:background .3s var(--deck-ease),border-color .3s var(--deck-ease),color .3s var(--deck-ease);
 }
 .deck-link svg{flex-shrink:0;}
-.deck-link--primary{background:var(--deck-accent);border-color:var(--deck-accent);color:#fff;}
+.deck-link--primary{background:var(--deck-accent);border-color:var(--deck-accent);color:var(--deck-on-accent);}
 .deck-link--primary:hover{background:var(--deck-accent-strong);border-color:var(--deck-accent-strong);}
 .deck-link--ghost{background:var(--deck-card);color:var(--deck-ink);}
 .deck-link--ghost:hover{border-color:var(--deck-accent);color:var(--deck-accent);}
