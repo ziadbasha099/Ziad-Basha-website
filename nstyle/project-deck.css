@@ -1,0 +1,166 @@
+/* ▼▼▼ PROJECT-DECK START — بطاقات المشاريع المروحية (project-deck.js). خاص بالنسخة السينمائية فقط.
+   لإزالتها: احذف هذا الملف و project-deck.js ووسمَي <link>/<script> وكتلة PROJECT-DECK في cinematic.html ▼▼▼
+
+   Default (no JS, or prefers-reduced-motion): a plain grid of readable cards.
+   The fan only exists when JS adds .is-fan AND the visitor has not asked for reduced motion. */
+
+/* ---------- Tokens (scoped: this section is always light, even in the dark theme) ---------- */
+.deck-section{
+  --deck-ground:#FAFAFA;
+  --deck-card:#FFFFFF;
+  --deck-ink:#09090B;
+  --deck-muted:#71717A;
+  --deck-border:#E4E4E7;
+  --deck-accent:#4F46E5;
+  --deck-accent-strong:#4338CA;
+  --deck-lift:0 1px 2px rgba(9,9,11,.04);
+  --deck-ease:cubic-bezier(.16,1,.3,1);
+  --accent:var(--deck-accent);       /* recolours .section-tag from style.css */
+  --accent-rgb:79,70,229;
+  background:var(--deck-ground);
+  color:var(--deck-ink);
+  border-block:1px solid var(--deck-border);
+}
+.deck-section .section-title.deck-title{font-weight:700;color:var(--deck-ink);}
+
+/* ---------- Fan geometry (tunable) ---------- */
+.deck{
+  --deck-step-x:128px;      /* horizontal distance between neighbouring cards */
+  --deck-tilt:5deg;         /* rotation added per step away from the active card */
+  --deck-drop:12px;         /* vertical sink per step */
+  --deck-shrink:.05;        /* scale lost per step */
+  --deck-visible:2;         /* how many cards show on each side (mirrors MAX_FAN_DISTANCE in JS) */
+  --deck-overhang:40px;     /* extra room for rotated corners */
+  --deck-card-max:440px;
+  --deck-dir:1;             /* flips the fan in RTL */
+  /* The stack is inset by the fan width: rotated cards would otherwise push the page sideways. */
+  --deck-inset:calc(var(--deck-visible) * var(--deck-step-x) + var(--deck-overhang));
+  margin-top:56px;
+  font-family:var(--font-body),var(--font-ar),sans-serif;
+}
+html[lang="ar"] .deck{font-family:var(--font-ar),sans-serif;}
+html[dir="rtl"] .deck{--deck-dir:-1;}
+
+@media (max-width:1099px){
+  .deck{--deck-visible:1;--deck-overhang:32px;--deck-step-x:112px;}
+}
+@media (max-width:640px){
+  .deck{--deck-step-x:20px;--deck-tilt:3.5deg;--deck-drop:8px;--deck-overhang:18px;}
+}
+
+/* ---------- Stage: list by default ---------- */
+.deck-stage{
+  display:grid;gap:16px;margin:0;padding:0;list-style:none;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));
+}
+
+/* ---------- Card ---------- */
+.deck-card{
+  --deck-disc:#4F46E5;
+  display:flex;flex-direction:column;gap:14px;padding:12px;
+  background:var(--deck-card);
+  border:1px solid var(--deck-border);
+  border-radius:16px;
+  box-shadow:var(--deck-lift);
+}
+
+/* Portrait: drawn placeholder (head disc with initials + shoulders). A real <img class="deck-photo">
+   can replace the children without touching stacking, rotation or z-order. */
+.deck-portrait{
+  position:relative;display:grid;place-items:center;overflow:hidden;
+  aspect-ratio:16/9;border-radius:12px;
+  background:color-mix(in srgb,var(--deck-disc) 8%,#fff);
+  border:1px solid var(--deck-border);
+}
+.deck-portrait::after{
+  content:"";position:absolute;bottom:-1px;left:50%;translate:-50% 0;
+  width:56%;height:44%;border-radius:999px 999px 0 0;
+  background:color-mix(in srgb,var(--deck-disc) 18%,#fff);
+}
+.deck-photo{position:absolute;inset:0;z-index:2;width:100%;height:100%;object-fit:cover;}
+.deck-avatar{
+  position:relative;z-index:1;display:grid;place-items:center;
+  width:72px;height:72px;border-radius:50%;margin-bottom:12%;
+  background:var(--deck-disc);color:#fff;
+  font-family:var(--font-body),sans-serif;font-weight:600;font-size:1.4rem;letter-spacing:.02em;
+  direction:ltr;
+}
+
+/* Body */
+.deck-body{display:flex;flex-direction:column;gap:8px;flex:1;padding:6px 8px 8px;}
+.deck-cat{font-size:.75rem;font-weight:500;letter-spacing:.02em;color:var(--deck-muted);}
+.deck-name{margin:0;font-size:1.2rem;font-weight:600;line-height:1.35;color:var(--deck-ink);}
+.deck-desc{margin:0;font-size:.92rem;line-height:1.75;color:var(--deck-muted);}
+.deck-tools{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0;padding:0;list-style:none;}
+.deck-tool{
+  padding:4px 10px;border-radius:100px;direction:ltr;
+  font-family:var(--font-mono),monospace;font-size:.72rem;
+  color:var(--deck-ink);background:var(--deck-ground);border:1px solid var(--deck-border);
+}
+.deck-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:12px;}
+.deck-link{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:10px;
+  font-size:.85rem;font-weight:600;line-height:1;border:1px solid var(--deck-border);
+  transition:background .3s var(--deck-ease),border-color .3s var(--deck-ease),color .3s var(--deck-ease);
+}
+.deck-link svg{flex-shrink:0;}
+.deck-link--primary{background:var(--deck-accent);border-color:var(--deck-accent);color:#fff;}
+.deck-link--primary:hover{background:var(--deck-accent-strong);border-color:var(--deck-accent-strong);}
+.deck-link--ghost{background:var(--deck-card);color:var(--deck-ink);}
+.deck-link--ghost:hover{border-color:var(--deck-accent);color:var(--deck-accent);}
+.deck-link:focus-visible,.deck-nav:focus-visible{outline:2px solid var(--deck-accent);outline-offset:3px;}
+
+/* Controls only exist in fan mode */
+.deck-controls{display:none;}
+
+/* ---------- Fan mode (motion allowed) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .deck.is-fan{touch-action:pan-y;}
+  .deck.is-fan .deck-stage{
+    display:grid;gap:0;
+    grid-template-columns:minmax(0,var(--deck-card-max));
+    justify-content:center;
+    padding-inline:var(--deck-inset);
+  }
+  .deck.is-fan .deck-card{
+    grid-area:1/1;
+    /* --offset / --abs are written by JS; the wrap-around distance makes the deck a loop. Clamped so
+       cards beyond the fan collapse under the outermost visible one instead of widening the page. */
+    --deck-o:clamp(calc(-1 * var(--deck-visible)),var(--offset,0),var(--deck-visible));
+    --deck-a:min(var(--abs,0),var(--deck-visible));
+    z-index:calc(10 - var(--deck-a));
+    transform:
+      translateX(calc(var(--deck-o) * var(--deck-step-x) * var(--deck-dir)))
+      translateY(calc(var(--deck-a) * var(--deck-drop)))
+      rotate(calc(var(--deck-o) * var(--deck-tilt) * var(--deck-dir)))
+      scale(calc(1 - var(--deck-a) * var(--deck-shrink)));
+    transition:transform .7s var(--deck-ease),opacity .5s var(--deck-ease),visibility .5s;
+  }
+  .deck.is-fan .deck-card > *{transition:opacity .5s var(--deck-ease);}
+  .deck.is-fan .deck-card:not([data-state="active"]) > *{opacity:.5;}
+  .deck.is-fan .deck-card[data-state="hidden"]{opacity:0;visibility:hidden;pointer-events:none;}
+
+  .deck.is-fan .deck-controls{
+    display:flex;align-items:center;justify-content:center;gap:18px;margin-top:32px;
+  }
+  .deck-controls[hidden]{display:none !important;}
+  .deck-nav{
+    display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+    background:var(--deck-card);color:var(--deck-ink);
+    border:1px solid var(--deck-border);box-shadow:var(--deck-lift);
+    transition:border-color .3s var(--deck-ease),color .3s var(--deck-ease);
+  }
+  .deck-nav:hover{border-color:var(--deck-accent);color:var(--deck-accent);}
+  html[dir="rtl"] .deck-nav svg{transform:scaleX(-1);}
+  .deck-counter{
+    min-width:64px;text-align:center;font-size:.9rem;color:var(--deck-muted);
+    font-variant-numeric:tabular-nums;
+  }
+}
+
+/* Narrower fan: cards two steps away fold away so nothing leaves the viewport */
+@media (prefers-reduced-motion:no-preference) and (max-width:1099px){
+  .deck.is-fan .deck-card[data-state="far"]{opacity:0;visibility:hidden;pointer-events:none;}
+}
+
+/* ▲▲▲ PROJECT-DECK END ▲▲▲ */
