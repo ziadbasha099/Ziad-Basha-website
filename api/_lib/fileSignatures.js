@@ -27,21 +27,30 @@ const KIND = Object.freeze({
   PDF: 'pdf',
   MP4: 'mp4',
   MOV: 'mov',
+  AVIF: 'avif',
   WEBM: 'webm',
   FIGMA: 'figma',
   TEXT: 'text',
 });
 
 /**
+ * Pictures are often saved under the wrong picture extension (a WebP/AVIF
+ * downloaded from a website and named ".jpg" is very common). All of these are
+ * safe raster formats, so ANY of them is accepted under ANY picture extension.
+ * A picture extension still never accepts a PDF, video, text or executable.
+ */
+const IMAGE_KINDS = Object.freeze([KIND.PNG, KIND.JPEG, KIND.WEBP, KIND.GIF, KIND.AVIF]);
+
+/**
  * Allow-list: extension → accepted detected kinds + the Content-Type used for
  * the upload. SVG / HTML / JS / archives / executables are deliberately absent.
  */
 const ALLOWED_EXTENSIONS = Object.freeze({
-  png: { kinds: [KIND.PNG], contentType: 'image/png' },
-  jpg: { kinds: [KIND.JPEG], contentType: 'image/jpeg' },
-  jpeg: { kinds: [KIND.JPEG], contentType: 'image/jpeg' },
-  webp: { kinds: [KIND.WEBP], contentType: 'image/webp' },
-  gif: { kinds: [KIND.GIF], contentType: 'image/gif' },
+  png: { kinds: IMAGE_KINDS, contentType: 'image/png' },
+  jpg: { kinds: IMAGE_KINDS, contentType: 'image/jpeg' },
+  jpeg: { kinds: IMAGE_KINDS, contentType: 'image/jpeg' },
+  webp: { kinds: IMAGE_KINDS, contentType: 'image/webp' },
+  gif: { kinds: IMAGE_KINDS, contentType: 'image/gif' },
   pdf: { kinds: [KIND.PDF], contentType: 'application/pdf' },
   mp4: { kinds: [KIND.MP4, KIND.MOV], contentType: 'video/mp4' },
   mov: { kinds: [KIND.MOV], contentType: 'video/quicktime' },
@@ -61,6 +70,7 @@ const GIF_SIGNATURES = Object.freeze(['GIF87a', 'GIF89a']);
 const FIGMA_NATIVE_SIGNATURE = 'fig-kiwi';
 const ZIP_SIGNATURE = [0x50, 0x4b, 0x03, 0x04]; // newer .fig files are ZIP containers
 const MOV_BRAND = 'qt  ';
+const AVIF_BRANDS = Object.freeze(['avif', 'avis']);
 
 /**
  * @param {Buffer} buffer Data to inspect.
@@ -106,12 +116,13 @@ function looksLikeText(buffer) {
 /**
  * Detects MP4 / MOV through the ISO base media "ftyp" box.
  * @param {Buffer} buffer File content.
- * @returns {string | null} KIND.MP4, KIND.MOV or null.
+ * @returns {string | null} KIND.AVIF, KIND.MOV, KIND.MP4 or null.
  */
 function detectIsoVideo(buffer) {
   if (buffer.length < ISO_BMFF_MIN_BYTES) return null;
   if (asciiSlice(buffer, ISO_BMFF_TYPE_OFFSET, ISO_BMFF_BRAND_OFFSET) !== 'ftyp') return null;
   const brand = asciiSlice(buffer, ISO_BMFF_BRAND_OFFSET, ISO_BMFF_MIN_BYTES);
+  if (AVIF_BRANDS.includes(brand)) return KIND.AVIF; // a picture, not a video
   return brand === MOV_BRAND ? KIND.MOV : KIND.MP4;
 }
 

@@ -46,7 +46,8 @@ async function verifyUploadedFile({ file, storage, scanner }) {
 
   const detectedKind = detectFileKind(buffer);
   if (!isExtensionCompatible(getExtension(file.storage_path), detectedKind)) {
-    return { ...rejection('type_mismatch'), sizeBytes: buffer.length };
+    // Keep what the content really was, so the cause is visible in the database.
+    return { ...rejection('type_mismatch'), detectedKind: detectedKind ?? 'unrecognised', sizeBytes: buffer.length };
   }
 
   const sha256 = sha256Hex(buffer);
