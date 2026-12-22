@@ -218,6 +218,28 @@ html[data-theme="light"] .pd-sub{
   text-shadow:0 1px 10px rgba(255,255,255,.55);
 }
 
+/* Form page hero: the bright clouds washed out the title/subtitle.
+   A stronger scrim + a tighter text halo keep them readable in both themes.
+   Scoped to .hero-form so the home page hero is untouched. */
+.hero.hero-form .hero-overlay{
+  background:linear-gradient(180deg, rgba(6,12,22,.62) 0%, rgba(6,12,22,.55) 45%, rgba(6,10,18,.82) 82%, var(--bg) 100%);
+}
+html[data-theme="light"] .hero.hero-form .hero-overlay{
+  /* light at the very top so the dark logo/nav stays readable; dark where the title sits */
+  background:linear-gradient(180deg, rgba(10,20,35,.12) 0%, rgba(10,20,35,.5) 24%, rgba(10,20,35,.5) 58%, rgba(243,247,251,.85) 92%, var(--bg) 100%);
+}
+.hero.hero-form .pd-h1{
+  text-shadow:0 2px 4px rgba(0,0,0,.45), 0 4px 40px rgba(0,0,0,.55);
+}
+.hero.hero-form .pd-sub{
+  color:#F1F7FE;
+  text-shadow:0 1px 3px rgba(0,0,0,.6), 0 2px 18px rgba(0,0,0,.55);
+}
+.hero.hero-form .eyebrow{
+  background:rgba(6,12,22,.4);
+  border-color:rgba(255,255,255,.35);
+}
+
 .scroll-cue{
   position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
   z-index:2;color:#fff;opacity:.8;

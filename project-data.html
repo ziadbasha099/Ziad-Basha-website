@@ -26,9 +26,6 @@
 <link rel="apple-touch-icon" sizes="180x180" href="ziadbasha_logo.jpg">
 
 <link rel="stylesheet" href="style.css">
-
-<!-- Cloudflare Turnstile: bot protection for the project-data form -->
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -230,9 +227,9 @@
           </ul>
         </div>
 
-        <!-- Cloudflare Turnstile (anti-bot). Replace the site key with yours; it is public by design.
-             The matching SECRET key lives only in the server environment (TURNSTILE_SECRET_KEY). -->
-        <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="auto" data-language="auto"></div>
+        <!-- Captcha is OFF. To enable it later: add the Cloudflare Turnstile widget here
+             (<div class="cf-turnstile" data-sitekey="..."></div> + its api.js script in <head>)
+             AND set TURNSTILE_SECRET_KEY on the server. Set one without the other and sending fails. -->
 
         <!-- Shown by form-submit.js when sending fails (one message at a time, picked by data-error-code);
              the form stays filled so nothing is lost -->
