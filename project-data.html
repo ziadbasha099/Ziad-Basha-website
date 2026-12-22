@@ -26,6 +26,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="ziadbasha_logo.jpg">
 
 <link rel="stylesheet" href="style.css">
+
+<!-- Cloudflare Turnstile: bot protection for the project-data form -->
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 
@@ -65,10 +68,15 @@
 <main>
   <section id="project-data">
     <div class="wrap">
-      <form class="pd-card glass pd-form" action="https://formsubmit.co/ziadbasha.work@gmail.com" method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="_subject" value="بيانات مشروع جديد من الموقع">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
+      <!-- Submitted by form-submit.js to /api/submit (never directly to a third party).
+           No `action` on purpose: without JavaScript the form simply does nothing. -->
+      <form class="pd-card glass pd-form" method="POST">
+        <!-- Honeypot: invisible to people, tempting to bots. Anything typed here → request rejected. -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label>Leave this field empty
+            <input type="text" name="hp_contact_url" tabindex="-1" autocomplete="off">
+          </label>
+        </div>
 
         <div class="pd-section">
           <div class="section-tag" data-i18n="pd_user_tag">بياناتك</div>
@@ -101,7 +109,7 @@
             <label data-i18n="pd_logo_label">شعار المشروع</label>
             <div class="upload-row">
               <label class="upload-btn btn btn-ghost btn-sm" for="logoFile"><span data-i18n="pd_upload_cta">اختر ملف</span></label>
-              <input type="file" id="logoFile" name="شعار المشروع" accept=".txt,.md,.pdf,image/*,video/*,.fig" class="visually-hidden">
+              <input type="file" id="logoFile" name="شعار المشروع" accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.fig" class="visually-hidden">
               <span class="file-name" data-i18n="pd_no_file">لم يتم اختيار ملف</span>
               <label class="none-check">
                 <input type="checkbox" class="none-toggle" data-target="logoFile" name="شعار المشروع - ملاحظة" value="لا يوجد">
@@ -114,7 +122,7 @@
             <label data-i18n="pd_colors_label">الألوان والخطوط</label>
             <div class="upload-row">
               <label class="upload-btn btn btn-ghost btn-sm" for="colorsFile"><span data-i18n="pd_upload_cta">اختر ملف</span></label>
-              <input type="file" id="colorsFile" name="الألوان والخطوط" accept=".txt,.md,.pdf,image/*,video/*,.fig" class="visually-hidden">
+              <input type="file" id="colorsFile" name="الألوان والخطوط" accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.fig" class="visually-hidden">
               <span class="file-name" data-i18n="pd_no_file">لم يتم اختيار ملف</span>
               <label class="none-check">
                 <input type="checkbox" class="none-toggle" data-target="colorsFile" name="الألوان والخطوط - ملاحظة" value="لا يوجد">
@@ -128,7 +136,7 @@
             <label data-i18n="pd_video_label">الفيديوهات</label>
             <div class="upload-row">
               <label class="upload-btn btn btn-ghost btn-sm" for="videosFile"><span data-i18n="pd_upload_cta">اختر ملف</span></label>
-              <input type="file" id="videosFile" name="الفيديوهات" accept=".txt,.md,.pdf,image/*,video/*,.fig" class="visually-hidden">
+              <input type="file" id="videosFile" name="الفيديوهات" accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.fig" class="visually-hidden">
               <span class="file-name" data-i18n="pd_no_file">لم يتم اختيار ملف</span>
               <label class="none-check">
                 <input type="checkbox" class="none-toggle" data-target="videosFile" name="الفيديوهات - ملاحظة" value="لا يوجد">
@@ -190,7 +198,7 @@
             <label data-i18n="pd_figma_label">تصاميمك على Figma</label>
             <div class="upload-row">
               <label class="upload-btn btn btn-ghost btn-sm" for="figmaFile"><span data-i18n="pd_upload_cta">اختر ملف</span></label>
-              <input type="file" id="figmaFile" name="تصاميم Figma" accept=".txt,.md,.pdf,image/*,video/*,.fig" class="visually-hidden">
+              <input type="file" id="figmaFile" name="تصاميم Figma" accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.fig" class="visually-hidden">
               <span class="file-name" data-i18n="pd_no_file">لم يتم اختيار ملف</span>
               <label class="none-check">
                 <input type="checkbox" class="none-toggle" data-target="figmaFile" name="تصاميم Figma - ملاحظة" value="لا يوجد">
@@ -203,7 +211,7 @@
             <label data-i18n="pd_content_label">محتوى الموقع</label>
             <div class="upload-row">
               <label class="upload-btn btn btn-ghost btn-sm" for="contentFile"><span data-i18n="pd_upload_cta">اختر ملف</span></label>
-              <input type="file" id="contentFile" name="محتوى الموقع" accept=".txt,.md,.pdf,image/*,video/*,.fig" class="visually-hidden">
+              <input type="file" id="contentFile" name="محتوى الموقع" accept=".txt,.md,.pdf,.png,.jpg,.jpeg,.webp,.gif,.mp4,.mov,.webm,.fig" class="visually-hidden">
               <span class="file-name" data-i18n="pd_no_file">لم يتم اختيار ملف</span>
               <label class="none-check">
                 <input type="checkbox" class="none-toggle" data-target="contentFile" name="محتوى الموقع - ملاحظة" value="لا يوجد">
@@ -222,8 +230,16 @@
           </ul>
         </div>
 
-        <!-- Shown by form-submit.js when sending fails; the form stays filled so nothing is lost -->
-        <p class="pd-form-error" role="alert" hidden data-i18n="pd_error">تعذّر إرسال البيانات. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</p>
+        <!-- Cloudflare Turnstile (anti-bot). Replace the site key with yours; it is public by design.
+             The matching SECRET key lives only in the server environment (TURNSTILE_SECRET_KEY). -->
+        <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY" data-theme="auto" data-language="auto"></div>
+
+        <!-- Shown by form-submit.js when sending fails (one message at a time, picked by data-error-code);
+             the form stays filled so nothing is lost -->
+        <p class="pd-form-error" role="alert" hidden data-error-code="generic" data-i18n="pd_error">تعذّر إرسال البيانات. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.</p>
+        <p class="pd-form-error" role="alert" hidden data-error-code="captcha" data-i18n="pd_error_captcha">فشل التحقق الأمني. أعد المحاولة بعد إكمال خانة "أنا إنسان".</p>
+        <p class="pd-form-error" role="alert" hidden data-error-code="rate" data-i18n="pd_error_rate">عدد المحاولات كبير. من فضلك حاول مرة أخرى بعد قليل.</p>
+        <p class="pd-form-error" role="alert" hidden data-error-code="file" data-i18n="pd_error_file">تعذّر قبول أحد الملفات. استخدم صيغة مسموحة (صور، PDF، فيديو، نص، Figma) بحجم أقل من ٢٥ ميجا.</p>
 
         <button type="submit" class="btn btn-primary pd-submit" data-i18n="pd_submit">إرسال البيانات</button>
       </form>
