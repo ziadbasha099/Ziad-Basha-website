@@ -6,7 +6,6 @@ const { ConfigError } = require('./errors');
 const REQUIRED_ENV_NAMES = Object.freeze([
   'SUPABASE_URL',
   'SUPABASE_SERVICE_ROLE_KEY',
-  'TURNSTILE_SECRET_KEY',
   'ALLOWED_ORIGINS',
   'IP_HASH_SALT',
 ]);
@@ -64,7 +63,7 @@ function loadConfig(env = process.env) {
     notification: loadNotificationConfig(env),
     supabaseUrl: env.SUPABASE_URL.trim(),
     supabaseServiceRoleKey: env.SUPABASE_SERVICE_ROLE_KEY.trim(),
-    turnstileSecretKey: env.TURNSTILE_SECRET_KEY.trim(),
+    turnstileSecretKey: env.TURNSTILE_SECRET_KEY?.trim() || null, // optional: no key = captcha disabled
     virusTotalApiKey: env.VIRUSTOTAL_API_KEY?.trim() || null, // optional
     allowedOrigins,
     allowedHostnames: allowedOrigins.map((origin) => new URL(origin).hostname),

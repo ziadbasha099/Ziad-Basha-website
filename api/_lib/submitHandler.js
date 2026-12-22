@@ -113,7 +113,9 @@ function createSubmitHandler(getServices) {
       const ipHash = hashIp(clientIp, services.config.ipHashSalt);
       await services.rateLimiter.consume(`submit:${ipHash}`, LIMITS.SUBMIT_RATE_LIMIT, LIMITS.RATE_WINDOW_SECONDS);
 
-      const payload = validateSubmissionPayload(readJsonBody(req), services.now());
+      const payload = validateSubmissionPayload(readJsonBody(req), services.now(), {
+        isCaptchaRequired: services.isCaptchaEnabled,
+      });
       await services.verifyTurnstile({ token: payload.turnstileToken, remoteIp: clientIp });
 
       const result = await createSubmission({ services, payload, ipHash });

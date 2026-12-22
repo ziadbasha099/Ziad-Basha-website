@@ -185,9 +185,11 @@ function validateNoFileFields(rawKeys = []) {
 
 /**
  * @param {unknown} token Cloudflare Turnstile response token.
+ * @param {boolean} isRequired False when the captcha is switched off (no secret key configured).
  * @returns {string} Token.
  */
-function validateTurnstileToken(token) {
+function validateTurnstileToken(token, isRequired) {
+  if (!isRequired) return '';
   if (typeof token !== 'string' || token === '' || token.length > TEXT_LIMITS.turnstileToken) {
     throw invalidPayload('Captcha token is missing');
   }
@@ -198,17 +200,18 @@ function validateTurnstileToken(token) {
  * Validates the whole /api/submit body.
  * @param {unknown} body Parsed JSON body.
  * @param {number} nowMs Current time in ms (injectable for tests).
+ * @param {{isCaptchaRequired?: boolean}} [options] Captcha is required unless switched off.
  * @returns {{fields: object, files: Array<object>, noFileFields: string[], turnstileToken: string}}
  * @throws {HttpError} 400 describing the first problem found.
  */
-function validateSubmissionPayload(body, nowMs) {
+function validateSubmissionPayload(body, nowMs, { isCaptchaRequired = true } = {}) {
   if (!isPlainObject(body)) throw invalidPayload('Body must be an object');
   assertHumanSignals(body, nowMs);
   return {
     fields: validateFields(body.fields),
     files: validateFileDescriptors(body.files),
     noFileFields: validateNoFileFields(body.noFileFields),
-    turnstileToken: validateTurnstileToken(body.turnstileToken),
+    turnstileToken: validateTurnstileToken(body.turnstileToken, isCaptchaRequired),
   };
 }
 

@@ -65,22 +65,28 @@ function getServices() {
     auth: { persistSession: false, autoRefreshToken: false },
   });
   if (!config.virusTotalApiKey) logger.warn('VIRUSTOTAL_API_KEY not set: files are checked by magic bytes only');
+  const isCaptchaEnabled = Boolean(config.turnstileSecretKey);
+  if (!isCaptchaEnabled) logger.warn('TURNSTILE_SECRET_KEY not set: captcha is disabled (honeypot, timing and rate limit still apply)');
 
   cachedServices = Object.freeze({
     config,
     logger,
+    isCaptchaEnabled,
     now: () => Date.now(),
     rateLimiter: createRateLimiter(supabase),
     repository: createSubmissionsRepository(supabase),
     storage: createStorageGateway(supabase, STORAGE_BUCKET),
     scanner: createVirusTotalScanner({ apiKey: config.virusTotalApiKey, logger }),
     notifier: buildNotifier(config, logger),
-    verifyTurnstile: ({ token, remoteIp }) => verifyTurnstileToken({
-      token,
-      remoteIp,
-      secretKey: config.turnstileSecretKey,
-      allowedHostnames: config.allowedHostnames,
-    }),
+    verifyTurnstile: async ({ token, remoteIp }) => {
+      if (!isCaptchaEnabled) return;
+      await verifyTurnstileToken({
+        token,
+        remoteIp,
+        secretKey: config.turnstileSecretKey,
+        allowedHostnames: config.allowedHostnames,
+      });
+    },
   });
   return cachedServices;
 }
