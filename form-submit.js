@@ -71,6 +71,7 @@
     captcha_unavailable: 'captcha',
     file_rejected: 'file',
     invalid_file: 'file',
+    storage_full: 'full',
   });
   const DEFAULT_ERROR_MESSAGE = 'generic';
 
