@@ -79,6 +79,25 @@ const VIRUSTOTAL = Object.freeze({
   MALICIOUS_VERDICT_THRESHOLD: 1, // engines flagging "malicious"/"suspicious" before we reject
 });
 
+/**
+ * Storage quota guard. Ratios are fractions of STORAGE_QUOTA_MB (default = Supabase free plan, 1 GB).
+ * - At WARN_RATIO the owner gets an e-mail (at most once per cooldown).
+ * - Above PURGE_RATIO the FILES of the oldest clients are deleted, only as many as needed,
+ *   and never files younger than MIN_RETENTION_DAYS.
+ */
+const STORAGE_QUOTA = Object.freeze({
+  DEFAULT_MB: 1000,
+  WARN_RATIO: 0.8,
+  PURGE_RATIO: 0.95,
+  MIN_RETENTION_DAYS: 14,
+  WARNING_COOLDOWN_SECONDS: SECONDS_PER_HOUR * 24,
+  FULL_ALERT_COOLDOWN_SECONDS: SECONDS_PER_HOUR * 6,
+  PURGE_BATCH_LIMIT: 200,
+  REMOVE_CHUNK_SIZE: 100,
+  WARNING_ALERT_KEY: 'storage_warning',
+  FULL_ALERT_KEY: 'storage_full',
+});
+
 /** Public machine-readable error codes (never include internal details). */
 const ERROR_CODES = Object.freeze({
   METHOD_NOT_ALLOWED: 'method_not_allowed',
@@ -90,6 +109,7 @@ const ERROR_CODES = Object.freeze({
   NOT_FOUND: 'not_found',
   ALREADY_FINALIZED: 'already_finalized',
   FILE_REJECTED: 'file_rejected',
+  STORAGE_FULL: 'storage_full',
   INTERNAL_ERROR: 'internal_error',
 });
 
@@ -111,5 +131,6 @@ module.exports = Object.freeze({
   TURNSTILE_VERIFY_URL,
   TURNSTILE_TIMEOUT_MS,
   VIRUSTOTAL,
+  STORAGE_QUOTA,
   ERROR_CODES,
 });

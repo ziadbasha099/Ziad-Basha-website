@@ -74,10 +74,23 @@ function createEmailNotifier({ transporter, from, to, projectRef, tableId, logge
     }
   }
 
-  return { notifySubmission };
+  /**
+   * Sends a free-form alert to the owner (storage warnings etc.); never throws.
+   * @param {{subject: string, text: string}} message Plain-text mail.
+   */
+  async function notifyOwner({ subject, text }) {
+    try {
+      await transporter.sendMail({ from, to, subject, text });
+      logger.info('owner alert sent', { subject });
+    } catch (error) {
+      logger.warn('owner alert failed', { subject, detail: error.message });
+    }
+  }
+
+  return { notifySubmission, notifyOwner };
 }
 
 /** Used when notifications are not configured. */
-const disabledNotifier = Object.freeze({ async notifySubmission() {} });
+const disabledNotifier = Object.freeze({ async notifySubmission() {}, async notifyOwner() {} });
 
 module.exports = { createEmailNotifier, disabledNotifier, buildSubmissionLink, buildMessage };

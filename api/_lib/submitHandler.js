@@ -117,6 +117,7 @@ function createSubmitHandler(getServices) {
         isCaptchaRequired: services.isCaptchaEnabled,
       });
       await services.verifyTurnstile({ token: payload.turnstileToken, remoteIp: clientIp });
+      await services.quota.ensureRoom(payload.files.reduce((total, file) => total + file.sizeBytes, 0));
 
       const result = await createSubmission({ services, payload, ipHash });
       logger.info('submission created', { submissionId: result.submissionId, files: result.uploads.length, bucket: STORAGE_BUCKET });

@@ -76,7 +76,63 @@ function createSubmissionsRepository(supabase) {
     throwIfError(error, 'Update submission status');
   }
 
+  /** @returns {Promise<number>} Bytes currently stored in the private bucket. */
+  async function getStorageUsageBytes() {
+    const { data, error } = await supabase.rpc('storage_usage_bytes');
+    throwIfError(error, 'Read storage usage');
+    return Number(data);
+  }
+
+  /**
+   * Oldest-first submissions that still have files and are older than the cutoff.
+   * @param {string} olderThanIso ISO timestamp (retention cutoff).
+   * @param {number} limit Maximum rows.
+   * @returns {Promise<Array<{id: string, createdAt: string, ownerName: string, totalBytes: number, objectPaths: string[]}>>}
+   */
+  async function listPurgeableSubmissions(olderThanIso, limit) {
+    const { data, error } = await supabase.rpc('list_purgeable_submissions', {
+      p_older_than: olderThanIso,
+      p_limit: limit,
+    });
+    throwIfError(error, 'List purgeable submissions');
+    return data.map((row) => ({
+      id: row.out_submission_id,
+      createdAt: row.out_created_at,
+      ownerName: row.out_owner_name,
+      totalBytes: Number(row.out_total_bytes),
+      objectPaths: row.out_object_paths,
+    }));
+  }
+
+  /** @param {string[]} submissionIds Submissions whose files were just deleted. */
+  async function markFilesPurged(submissionIds) {
+    const { error } = await supabase
+      .from(SUBMISSIONS_TABLE)
+      .update({ files_purged_at: new Date().toISOString() })
+      .in('id', submissionIds);
+    throwIfError(error, 'Mark files purged');
+  }
+
+  /**
+   * Atomically claims an alert slot.
+   * @param {string} alertKey Alert kind.
+   * @param {number} cooldownSeconds Minimum time between two alerts of this kind.
+   * @returns {Promise<boolean>} True when the caller may send the alert now.
+   */
+  async function claimAlert(alertKey, cooldownSeconds) {
+    const { data, error } = await supabase.rpc('claim_alert', {
+      p_alert_key: alertKey,
+      p_cooldown_seconds: cooldownSeconds,
+    });
+    throwIfError(error, 'Claim alert');
+    return data === true;
+  }
+
   return {
+    getStorageUsageBytes,
+    listPurgeableSubmissions,
+    markFilesPurged,
+    claimAlert,
     insertSubmission,
     insertFiles,
     deleteSubmission,

@@ -160,6 +160,7 @@ function createFinalizeHandler(getServices) {
         ownerName: submission.owner_name,
         ownerEmail: submission.owner_email,
       });
+      await services.quota.warnIfNearlyFull();
       sendJson(res, HTTP_OK, { ok: true, status: SUBMISSION_STATUS.RECEIVED });
     } catch (error) {
       respondWithError(res, error, logger);

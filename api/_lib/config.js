@@ -1,5 +1,6 @@
 'use strict';
 
+const { BYTES_PER_MEGABYTE, STORAGE_QUOTA } = require('./constants');
 const { ConfigError } = require('./errors');
 
 /** Variables the API cannot run without. */
@@ -20,6 +21,17 @@ function parseOrigins(rawList) {
     .split(',')
     .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean);
+}
+
+/**
+ * @param {string | undefined} rawMegabytes STORAGE_QUOTA_MB (optional).
+ * @returns {number} Quota in bytes (defaults to the Supabase free plan).
+ * @throws {ConfigError} When the value is not a positive number.
+ */
+function parseQuotaBytes(rawMegabytes) {
+  const megabytes = rawMegabytes?.trim() ? Number(rawMegabytes) : STORAGE_QUOTA.DEFAULT_MB;
+  if (!Number.isFinite(megabytes) || megabytes <= 0) throw new ConfigError(['STORAGE_QUOTA_MB']);
+  return Math.floor(megabytes * BYTES_PER_MEGABYTE);
 }
 
 /** Variables for the optional e-mail notification (all three or none). */
@@ -61,6 +73,7 @@ function loadConfig(env = process.env) {
     supabaseProjectRef: new URL(env.SUPABASE_URL.trim()).hostname.split('.')[0],
     submissionsTableId: env.SUPABASE_SUBMISSIONS_TABLE_ID?.trim() || null, // optional, for direct dashboard links
     notification: loadNotificationConfig(env),
+    storageQuotaBytes: parseQuotaBytes(env.STORAGE_QUOTA_MB),
     supabaseUrl: env.SUPABASE_URL.trim(),
     supabaseServiceRoleKey: env.SUPABASE_SERVICE_ROLE_KEY.trim(),
     turnstileSecretKey: env.TURNSTILE_SECRET_KEY?.trim() || null, // optional: no key = captcha disabled

@@ -7,6 +7,7 @@ const { loadConfig } = require('./config');
 const { STORAGE_BUCKET } = require('./constants');
 const { createLogger } = require('./logger');
 const { createEmailNotifier, disabledNotifier } = require('./notifier');
+const { createQuotaGuard } = require('./quota');
 const { createRateLimiter } = require('./rateLimit');
 const { createStorageGateway } = require('./storage');
 const { createSubmissionsRepository } = require('./submissionsRepository');
@@ -68,16 +69,22 @@ function getServices() {
   const isCaptchaEnabled = Boolean(config.turnstileSecretKey);
   if (!isCaptchaEnabled) logger.warn('TURNSTILE_SECRET_KEY not set: captcha is disabled (honeypot, timing and rate limit still apply)');
 
+  const now = () => Date.now();
+  const repository = createSubmissionsRepository(supabase);
+  const storage = createStorageGateway(supabase, STORAGE_BUCKET);
+  const notifier = buildNotifier(config, logger);
+
   cachedServices = Object.freeze({
     config,
     logger,
     isCaptchaEnabled,
-    now: () => Date.now(),
+    now,
     rateLimiter: createRateLimiter(supabase),
-    repository: createSubmissionsRepository(supabase),
-    storage: createStorageGateway(supabase, STORAGE_BUCKET),
+    repository,
+    storage,
     scanner: createVirusTotalScanner({ apiKey: config.virusTotalApiKey, logger }),
-    notifier: buildNotifier(config, logger),
+    notifier,
+    quota: createQuotaGuard({ repository, storage, notifier, quotaBytes: config.storageQuotaBytes, logger, now }),
     verifyTurnstile: async ({ token, remoteIp }) => {
       if (!isCaptchaEnabled) return;
       await verifyTurnstileToken({
