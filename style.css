@@ -1058,6 +1058,10 @@ html,body{max-width:100%;}
   html,body{overflow-x:clip;}
 }
 main{overflow-x:hidden;}
+/* clip (not hidden) so main doesn't cut off cards pulled up over the hero */
+@supports (overflow:clip){
+  main{overflow-x:clip;}
+}
 #why-us{overflow-x:hidden;}
 
 /* 2. Fixed cursor glow can never be wider than the screen */
