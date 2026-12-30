@@ -110,6 +110,7 @@ const ERROR_CODES = Object.freeze({
   ALREADY_FINALIZED: 'already_finalized',
   FILE_REJECTED: 'file_rejected',
   STORAGE_FULL: 'storage_full',
+  CONTACT_UNAVAILABLE: 'contact_unavailable',
   INTERNAL_ERROR: 'internal_error',
 });
 

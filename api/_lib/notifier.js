@@ -87,7 +87,23 @@ function createEmailNotifier({ transporter, from, to, projectRef, tableId, logge
     }
   }
 
-  return { notifySubmission, notifyOwner };
+  /**
+   * Forwards a visitor's message. Unlike the alerts above it THROWS on failure,
+   * so the visitor is never told that a lost message was sent.
+   * @param {{name: string, email: string, message: string}} contact Validated input.
+   */
+  async function sendContactMessage({ name, email, message }) {
+    await transporter.sendMail({
+      from,
+      to,
+      replyTo: email,
+      subject: `رسالة من الموقع: ${toSingleLine(name)}`,
+      text: [`الاسم: ${name}`, `البريد: ${email}`, '', message].join('\n'),
+    });
+    logger.info('contact message sent');
+  }
+
+  return { notifySubmission, notifyOwner, sendContactMessage };
 }
 
 /** Used when notifications are not configured. */
