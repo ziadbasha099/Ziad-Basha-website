@@ -1,1 +1,59 @@
+@import "tailwindcss";
 
+@theme { --font-sans: "Tajawal", system-ui, sans-serif; }
+
+/* Turning pages extend past the screen; in RTL that would let the page pan sideways. */
+html, body { overflow-x: clip; }
+body { background: #3f8f63; }
+
+/* ---------- Background ---------- */
+.mat { background: radial-gradient(circle at 50% 50%, #7fc48d, #4c9c6c 45%, #35805a); }
+.leaf-cluster { position: absolute; translate: -50% -50%; pointer-events: none; animation: sway ease-in-out infinite alternate; }
+.leaf {
+  position: absolute; left: 50%; top: 50%; width: 46%; height: 20%;
+  border-radius: 100% 0; background: rgb(8 48 28 / 0.42); filter: blur(14px);
+  transform-origin: 0 50%; transform: rotate(var(--angle)) translateX(8%) skewX(-18deg);
+}
+@keyframes sway { from { transform: rotate(-5deg) translate(-1.5%, 0); } to { transform: rotate(6deg) translate(2%, 1.5%); } }
+
+/* ---------- Book ---------- */
+/* Two pages of 340x490: the height cap keeps the whole book on screen. */
+.book-stage { max-width: min(920px, max(300px, calc((100dvh - 220px) * 1.38))); }
+.book-mirror { transform: scaleX(-1); touch-action: pan-y; cursor: grab; transition: translate 0.6s ease; filter: drop-shadow(0 22px 24px rgb(0 30 15 / 0.45)); }
+.book-closed-front { translate: 25% 0; }
+.book-closed-back { translate: -25% 0; }
+.page { overflow: hidden; }
+.page__inner { width: 100%; height: 100%; transform: scaleX(-1); container-type: inline-size; }
+.page__content { height: 100%; font-size: 4.7cqw; user-select: none; }
+.paper { background: #f7f2e6 linear-gradient(to left, rgb(0 0 0 / 0.07), transparent 9%); }
+.leather {
+  background-color: #2c3f86;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.16' numOctaves='3' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='white' surfaceScale='2'%3E%3CfeDistantLight azimuth='225' elevation='50'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+  outline: 1px dashed rgb(160 185 255 / 0.55); outline-offset: -0.7em;
+}
+.stamp { border: 2px dashed #3d55b8; border-radius: 0.8em; color: #24397a; background: rgb(61 85 184 / 0.07); }
+
+/* CSS 3D fallback (used only if StPageFlip cannot start) */
+.fallback-page { container-type: inline-size; width: min(100%, 380px); aspect-ratio: 340 / 490; margin-inline: auto; animation: turn-in 0.6s ease; transform-origin: right center; }
+@keyframes turn-in { from { transform: perspective(1200px) rotateY(75deg); opacity: 0.3; } to { transform: perspective(1200px) rotateY(0); opacity: 1; } }
+
+/* ---------- Stickers ---------- */
+.sticker { position: absolute; z-index: -1; border: 4px solid #fff; border-radius: 10px; box-shadow: 0 8px 16px rgb(0 0 0 / 0.25); font-weight: 700; text-align: center; }
+.sticker--postcard { top: -26px; right: 12%; rotate: -5deg; padding: 6px 18px 18px; background: #a9dcf2; color: #17435a; }
+.sticker--hello { bottom: -38px; left: -6px; rotate: -11deg; z-index: 5; width: 92px; overflow: hidden; background: #fff; color: #1d2433; pointer-events: none; }
+.sticker--hello b { display: block; background: #e8686c; color: #fff; font-size: 0.75rem; }
+.sticker--hello span { display: block; padding: 4px; font-size: 1.2rem; }
+.sticker--code { top: 22%; right: -8px; rotate: 9deg; padding: 8px 12px; background: #ffd66b; color: #5a3d00; }
+
+/* ---------- Controls ---------- */
+.tab, .arrow { cursor: pointer; border-radius: 999px; background: rgb(10 38 24 / 0.72); color: #fff; font-weight: 700; }
+.tab { padding: 0.45rem 0.9rem; font-size: 0.85rem; }
+.tab[aria-current="true"] { background: #f7f2e6; color: #24397a; }
+.arrow { display: grid; place-items: center; width: 44px; height: 44px; font-size: 1.2rem; }
+.arrow:disabled { opacity: 0.35; cursor: default; }
+.tab:focus-visible, .arrow:focus-visible, .page a:focus-visible { outline: 3px solid #ffd66b; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf-cluster, .fallback-page { animation: none; }
+  .book-mirror { transition: none; }
+}
