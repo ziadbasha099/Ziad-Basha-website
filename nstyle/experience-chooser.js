@@ -17,6 +17,9 @@
     const wantsNewTab = event.ctrlKey || event.metaKey || event.shiftKey;
     if (wantsNewTab) return;
     try {
+      // The book opens in the language the visitor is reading now.
+      const bookLink = dialog.querySelector('[data-exp-book]');
+      bookLink?.setAttribute('href', `book/index.html?lang=${document.documentElement.lang === 'en' ? 'en' : 'ar'}`);
       dialog.showModal();
       event.preventDefault();
     } catch (error) {
