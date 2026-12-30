@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="sky-eyebrow.css">
 <link rel="stylesheet" href="nstyle/floating-cta.css">
+<link rel="stylesheet" href="nstyle/experience-chooser.css">
 </head>
 <body>
 
@@ -535,10 +536,24 @@
 </a>
 <!-- ▲▲▲ FLOATING-CTA END ▲▲▲ -->
 
+<!-- ▼▼▼ EXPERIENCE-CHOOSER START | اختيار التجربة السينمائية ▼▼▼ -->
+<dialog class="exp-chooser" data-exp-chooser aria-labelledby="expTitle">
+  <h2 class="exp-chooser__title" id="expTitle" data-i18n="exp_title">اختر تجربتك السينمائية</h2>
+  <a class="exp-chooser__option" href="nstyle/cinematic.html">
+    <b data-i18n="exp1_t">التجربة الأولى</b><span data-i18n="exp1_d">رحلة سينمائية تتحرك مع التمرير.</span>
+  </a>
+  <a class="exp-chooser__option" href="book/index.html">
+    <b data-i18n="exp2_t">التجربة الثانية: دفتر المطوّر</b><span data-i18n="exp2_d">دفتر تفاعلي تقلّب صفحاته بنفسك.</span>
+  </a>
+  <button type="button" class="exp-chooser__close" data-exp-close data-i18n="exp_close">إغلاق</button>
+</dialog>
+<!-- ▲▲▲ EXPERIENCE-CHOOSER END ▲▲▲ -->
+
 <!-- ▼▼▼ WHY-US START (3/3) السكربت | script: يجب أن يسبق app.js ▼▼▼ -->
 <script src="why-us.js"></script>
 <!-- ▲▲▲ WHY-US END (3/3) السكربت | script ▲▲▲ -->
 <script src="app.js"></script>
 <script src="nstyle/floating-cta.js"></script>
+<script src="nstyle/experience-chooser.js"></script>
 </body>
 </html>
