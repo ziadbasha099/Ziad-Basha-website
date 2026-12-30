@@ -186,7 +186,7 @@ const translations = {
     fab_label:"Try the cinematic version",
     exp_title:"Choose your cinematic experience",
     exp1_t:"Experience one", exp1_d:"A cinematic journey that moves as you scroll.",
-    exp2_t:"Experience two: Developer passport", exp2_d:"An interactive book you flip yourself (Arabic).",
+    exp2_t:"Experience two: Developer passport", exp2_d:"An interactive book you flip yourself.",
     exp_close:"Close",
     scroll:"Scroll down",
     about_tag:"About me",
