@@ -57,6 +57,8 @@ html[lang="ar"] .eyebrow.eyebrow--sky{font-size:1rem;}
   -webkit-mask-image:linear-gradient(90deg,#000,transparent);
           mask-image:linear-gradient(90deg,#000,transparent);
 }
+/* The glyph points right by default; turn it to face the direction of flight */
+.sky-plane svg{transform:scaleX(-1);}
 /* English reads left-to-right: mirror the whole flight */
 html[dir="ltr"] .sky-flight{transform-origin:center;animation-name:sky-fly-ltr;}
 
