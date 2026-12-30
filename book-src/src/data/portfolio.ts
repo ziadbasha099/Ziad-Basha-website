@@ -1,63 +1,81 @@
 /**
- * All personal content of the book. Edit this file, then run `npm run build`.
+ * Arabic content. Edit this file and portfolio.en.ts together, then run `npm run build`.
  * Source: the live site (index.html and app.js).
  */
+import { buildContacts, EMAIL, GITHUB_URL, PHOTO_URL, WEB_3D_STACK, WEB_STACK } from './shared';
+import type { Portfolio, Project } from './types';
 
-export interface Stat { value: string; label: string }
-export interface Project {
-  title: string;
-  category: string;
-  url: string;
-  tools: readonly string[];
-  codeUrl?: string;
-}
-export interface ContactLink { label: string; handle: string; url: string }
-export interface Portfolio {
-  name: string;
-  role: string;
-  availability: string;
-  about: readonly string[];
-  stats: readonly Stat[];
-  skills: readonly string[];
-  projects: readonly Project[];
-  contactTitle: string;
-  contactNote: string;
-  contacts: readonly ContactLink[];
-}
+/** Same order as the main site. */
+const PROJECTS: readonly Project[] = [
+  {
+    title: 'موقع مسودة التعليمي', category: 'موقع تعليمي / تطبيق ويب',
+    description: 'موقع تعليمي تفاعلي بتصميم بسيط وسريع، وأول موقع لي من الفكرة إلى النشر.',
+    problem: 'التشتت الناتج عن خوارزميات يوتيوب، وضياع وقت الطلاب في البحث عن الملخصات والمواقع التعليمية.',
+    solution: ['مكان تضع فيه فيديوهاتك لمشاهدتها مباشرة.', 'مكتبة منظمة ومجانية من الملخصات والمواقع التعليمية.'],
+    url: 'https://moswada-edu.vercel.app/', tools: [...WEB_STACK, 'Firebase'], codeUrl: `${GITHUB_URL}/moswada-edu`,
+  },
+  {
+    title: 'طيف للألوان', category: 'أداة تصميم / تطبيق ويب',
+    description: 'موقع يساعدك على اختيار ألوان تصاميمك بقاعدة التوزيع ٦٠٪ و٣٠٪ و١٠٪ مع صور معاينة ونسخ الأكواد.',
+    problem: 'اختيار ألوان متناسقة أمر صعب على كثيرين، وغالبًا تبدو النتيجة مزدحمة أو غير متوازنة.',
+    solution: ['لوحات ألوان مع قاعدة ٦٠/٣٠/١٠ لتحقيق توازن بصري.', 'صور معاينة داخل التصميم مع نسخ أكواد الألوان بنقرة.'],
+    url: 'https://color-palettes-seven.vercel.app/', tools: WEB_STACK, codeUrl: `${GITHUB_URL}/Color-palettes`,
+  },
+  {
+    title: 'المتحف المصري الكبير', category: 'صفحة تعريفية',
+    description: 'موقع تعريفي يعرض بعض المعلومات والآثار في المتحف المصري الكبير.',
+    problem: 'صعوبة الحصول على لمحة سريعة ومنظمة عن أبرز مقتنيات المتحف في مكان واحد بسيط.',
+    solution: ['استعراض أبرز المعلومات حول المتحف ومقتنياته.', 'تجربة تصفح خفيفة وسريعة على مختلف الأجهزة.'],
+    url: 'https://grand-egyptian-museum-website-zb.vercel.app/', tools: WEB_STACK,
+  },
+  {
+    title: 'موقع نيترو', category: 'متجر سماعات ثلاثي الأبعاد',
+    description: 'موقع عصري ثلاثي الأبعاد لشركة سماعات رأس.',
+    problem: 'صفحات سماعات الرأس التقليدية جامدة ولا تبرز تفاصيل التصميم.',
+    solution: ['إبراز تصميم السماعات وهويتها بعرض ثلاثي الأبعاد.', 'عرض عصري يقدّم المنتج بشكل جذاب.'],
+    url: 'https://nitro-headphone.vercel.app/', tools: WEB_3D_STACK,
+  },
+  {
+    title: 'موقع شركة طيران', category: 'موقع ثلاثي الأبعاد',
+    description: 'موقع ثلاثي الأبعاد لشركة طيران مصرية.',
+    problem: 'الصفحات التقليدية تجعل تصفح هوية شركة طيران أقل إلهامًا من طبيعة السفر.',
+    solution: ['تجربة بصرية ثلاثية الأبعاد تمنح الموقع طابعًا مميزًا.', 'تصميم متجاوب يوضح هوية المشروع بسرعة.'],
+    url: 'https://halcyon-air-website.vercel.app/', tools: WEB_3D_STACK,
+  },
+  {
+    title: 'موقع عطور', category: 'موقع ثلاثي الأبعاد',
+    description: 'موقع عطور تفاعلي ثلاثي الأبعاد.',
+    problem: 'الصور الثابتة لا تنقل إحساسًا حقيقيًا بشكل زجاجة العطر وتفاصيلها.',
+    solution: ['تدوير العطر ثلاثي الأبعاد لتفقد التفاصيل عن قرب.', 'واجهة تفاعلية تجعل استعراض المنتج أكثر جاذبية.'],
+    url: 'https://rose-parfum-3d-zb.vercel.app/', tools: WEB_3D_STACK,
+  },
+];
 
-const WEB_STACK = ['HTML', 'CSS', 'JavaScript'] as const;
-const WEB_3D_STACK = [...WEB_STACK, 'Three.js'] as const;
-
-export const portfolio: Portfolio = {
+export const portfolioAr: Portfolio = {
   name: 'زياد باشا',
   role: 'مطوّر ويب Full Stack',
+  photoUrl: PHOTO_URL,
   availability: 'متاح لمشاريع جديدة',
-  about: [
-    'مصمم ومطوّر مواقع إلكترونية، أحوّل الأفكار إلى تجارب رقمية واضحة وسريعة الاستجابة.',
-    'أومن بأن التصميم الجيد هو الذي يُفهم دون شرح.',
+  about: 'أصمم وأطوّر مواقع تحوّل الأفكار إلى تجارب رقمية واضحة وسريعة. التصميم الجيد يُفهم دون شرح.',
+  facts: [
+    { label: 'الخبرة', value: '+2 سنوات' },
+    { label: 'المشاريع', value: '+5' },
+    { label: 'العملاء', value: '3' },
   ],
-  stats: [
-    { value: '+2', label: 'سنوات خبرة' },
-    { value: '+5', label: 'مشروع مُنجز' },
-    { value: '3', label: 'عميل سعيد' },
+  milestones: [
+    { title: 'أول مشروع منشور', detail: 'مسودة التعليمي، من الفكرة إلى النشر' },
+    { title: 'أداة للمصممين', detail: 'طيف للألوان' },
+    { title: 'تجارب ثلاثية الأبعاد', detail: 'نيترو وشركة الطيران والعطور' },
   ],
-  skills: ['HTML / CSS', 'JavaScript', 'Python', 'Firebase', 'UI / UX', '3D Websites', 'Claude', 'Google Stitch'],
-  projects: [
-    { title: 'موقع مسودة التعليمي', category: 'موقع تعليمي / تطبيق ويب', url: 'https://moswada-edu.vercel.app/', tools: [...WEB_STACK, 'Firebase'], codeUrl: 'https://github.com/ziadbasha099/moswada-edu' },
-    { title: 'طيف للألوان', category: 'أداة تصميم / تطبيق ويب', url: 'https://color-palettes-seven.vercel.app/', tools: WEB_STACK, codeUrl: 'https://github.com/ziadbasha099/Color-palettes' },
-    { title: 'المتحف المصري الكبير', category: 'صفحة تعريفية', url: 'https://grand-egyptian-museum-website-zb.vercel.app/', tools: WEB_STACK },
-    { title: 'موقع نيترو', category: 'متجر سماعات ثلاثي الأبعاد', url: 'https://nitro-headphone.vercel.app/', tools: WEB_3D_STACK },
-    { title: 'موقع شركة طيران', category: 'موقع ثلاثي الأبعاد', url: 'https://halcyon-air-website.vercel.app/', tools: WEB_3D_STACK },
-    { title: 'موقع عطور', category: 'موقع ثلاثي الأبعاد', url: 'https://rose-parfum-3d-zb.vercel.app/', tools: WEB_3D_STACK },
+  skillGroups: [
+    { title: 'Frontend', skills: ['HTML / CSS', 'JavaScript', 'Three.js', 'UI / UX'] },
+    { title: 'Backend', skills: ['Python', 'Firebase'] },
+    { title: 'AI', skills: ['Claude', 'Google Stitch'] },
+    { title: 'Tools', skills: ['Git / GitHub', 'Vercel'] },
   ],
-  contactTitle: 'هل لديك مشروع في ذهنك؟',
-  contactNote: 'راسلني وأخبرني عن فكرتك، ودعني أحوّلها إلى موقع حقيقي.',
-  contacts: [
-    { label: 'البريد', handle: 'ziadbasha.work@gmail.com', url: 'mailto:ziadbasha.work@gmail.com' },
-    { label: 'GitHub', handle: 'ziadbasha099', url: 'https://github.com/ziadbasha099' },
-    { label: 'LinkedIn', handle: 'Ziad Basha', url: 'https://www.linkedin.com/in/ziad-basha-b34b5735a' },
-    { label: 'Qabilah', handle: 'ziadbasha', url: 'https://qabilah.com/profile/ziadbasha/professional-profile' },
-    { label: 'Facebook', handle: 'Ziad Basha', url: 'https://www.facebook.com/share/1bwSuk9KUU/' },
-    { label: 'TikTok', handle: 'Ziad Basha', url: 'https://vm.tiktok.com/ZS9SXktWSpsrh-JXEkh/' },
-  ],
+  projects: PROJECTS,
+  email: EMAIL,
+  contactTitle: 'لنبدأ مشروعك',
+  contactNote: 'انسخ ما تحتاجه، أو أرسل لي رسالة من هنا.',
+  contacts: buildContacts({ email: 'البريد', person: 'Ziad Basha' }),
 };
