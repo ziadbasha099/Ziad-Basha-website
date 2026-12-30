@@ -69,7 +69,8 @@ body { background: #3f8f63; }
 .simple-page { container-type: inline-size; width: min(100%, 420px); aspect-ratio: 340 / 490; margin-inline: auto; position: relative; touch-action: pan-y; animation: turn-in 0.35s ease; transform-origin: right center; box-shadow: 0 18px 30px rgb(0 30 15 / 0.4); }
 @keyframes turn-in { from { transform: perspective(1200px) rotateY(40deg); opacity: 0.4; } to { transform: perspective(1200px) rotateY(0); opacity: 1; } }
 html[data-simple="true"] .book-frame { left: max(0px, calc(50% - 210px)); right: max(0px, calc(50% - 210px)); }
-html[data-simple="true"] .leaf-cluster { animation: none; }
+/* data-perf is set by the site's performance.js on weak devices. */
+html[data-simple="true"] .leaf-cluster, html[data-perf="lite"] .leaf-cluster { animation: none; }
 
 /* ---------- Left-to-right (English): no mirroring, tabs on the right edge ---------- */
 html { --from-spine: to left; }
