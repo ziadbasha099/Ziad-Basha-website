@@ -4,11 +4,12 @@ export interface Point { x: number; y: number }
 export interface Box { left: number; top: number; width: number }
 
 /**
- * Converts a screen position into StPageFlip coordinates inside a mirrored (RTL) book.
- * @example toMirroredPoint(110, 50, { left: 10, top: 20, width: 400 }) // { x: 300, y: 30 }
+ * Converts a screen position into StPageFlip coordinates; an RTL book is mirrored.
+ * @example toBookPoint(110, 50, { left: 10, top: 20, width: 400 }, true) // { x: 300, y: 30 }
  */
-export function toMirroredPoint(clientX: number, clientY: number, box: Box): Point {
-  return { x: box.width - (clientX - box.left), y: clientY - box.top };
+export function toBookPoint(clientX: number, clientY: number, box: Box, isMirrored: boolean): Point {
+  const x = clientX - box.left;
+  return { x: isMirrored ? box.width - x : x, y: clientY - box.top };
 }
 
 /** Line offsets from `start` to `end` inclusive; empty for a non-positive step or empty range. */
@@ -46,4 +47,17 @@ export function swipeDirection(start: Point, end: Point, elapsedMs: number): Swi
   const isFlick = elapsedMs <= SWIPE_MAX_MS && Math.abs(deltaX) >= SWIPE_MIN_PX;
   if (!isFlick || Math.abs(end.y - start.y) > Math.abs(deltaX)) return null;
   return deltaX < 0 ? 'next' : 'previous';
+}
+
+/** First page of the spread that contains `page` (one page per spread in portrait). */
+export function spreadStart(page: number, isPortrait: boolean): number {
+  if (isPortrait || page <= 0) return Math.max(page, 0);
+  return page % 2 === 1 ? page : page - 1;
+}
+
+/** Pages on screen: the covers stand alone, inner pages come in pairs. */
+export function visiblePages(page: number, isPortrait: boolean, pageCount: number): number[] {
+  const first = spreadStart(page, isPortrait);
+  const isAlone = isPortrait || first === 0 || first >= pageCount - 1;
+  return isAlone ? [first] : [first, first + 1];
 }
