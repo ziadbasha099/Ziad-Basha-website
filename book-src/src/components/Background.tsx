@@ -10,11 +10,11 @@ interface Cluster { x: number; y: number; size: number; duration: number; delay:
 
 /** Positions are percentages of the screen; size is in vmax. */
 const CLUSTERS: readonly Cluster[] = [
-  { x: 4, y: 6, size: 34, duration: 11, delay: 0 },
-  { x: 62, y: -4, size: 30, duration: 14, delay: -5 },
-  { x: 96, y: 46, size: 26, duration: 12, delay: -2 },
-  { x: -6, y: 62, size: 32, duration: 15, delay: -8 },
-  { x: 58, y: 94, size: 28, duration: 13, delay: -3 },
+  { x: 4, y: 6, size: 34, duration: 26, delay: 0 },
+  { x: 62, y: -4, size: 30, duration: 32, delay: -5 },
+  { x: 96, y: 46, size: 26, duration: 28, delay: -2 },
+  { x: -6, y: 62, size: 32, duration: 34, delay: -8 },
+  { x: 58, y: 94, size: 28, duration: 30, delay: -3 },
 ];
 
 function LeafCluster({ x, y, size, duration, delay }: Cluster): ReactElement {
