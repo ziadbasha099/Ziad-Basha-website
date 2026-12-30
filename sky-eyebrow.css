@@ -1,0 +1,88 @@
+/* ============ SKY EYEBROW ============
+   "Available for new projects" without a box: drifting cloud puffs,
+   a paper plane and twinkling sparkles. Scoped to .eyebrow--sky, so the
+   other pages keep the normal pill. Load AFTER style.css. */
+
+.eyebrow.eyebrow--sky{
+  --sky-space-block:22px;
+  --sky-space-inline:44px;
+  --sky-ink:#fff;
+  --sky-signal:#6EE7B7;
+  --sky-flight-time:9s;
+
+  position:relative;isolation:isolate;gap:12px;
+  padding:var(--sky-space-block) var(--sky-space-inline);
+  /* pull back by the padding so the text stays aligned with the heading */
+  margin:calc(-1 * var(--sky-space-block)) 0 4px;
+  margin-inline-start:calc(-1 * var(--sky-space-inline) / 2);
+  padding-inline-start:calc(var(--sky-space-inline) / 2);
+  background:none;border:0;border-radius:0;backdrop-filter:none;
+  color:var(--sky-ink);font-weight:500;
+  text-shadow:0 1px 12px rgba(4,20,40,.55);
+}
+html[lang="ar"] .eyebrow.eyebrow--sky{font-size:1rem;}
+
+/* ---------- Status dot with expanding ring ---------- */
+.eyebrow--sky .blink{position:relative;width:8px;height:8px;box-shadow:0 0 10px var(--sky-signal);}
+.eyebrow--sky .blink::after{
+  content:'';position:absolute;inset:-4px;border-radius:50%;
+  border:1px solid var(--sky-signal);
+  animation:sky-ripple 2s ease-out infinite;
+}
+
+/* ---------- Decorations layer ---------- */
+.sky-decor{position:absolute;inset:0;z-index:-1;pointer-events:none;}
+.sky-decor > *{position:absolute;display:block;}
+.sky-decor svg{display:block;width:100%;height:auto;fill:currentColor;}
+
+.sky-cloud{animation:sky-drift 6s ease-in-out infinite alternate;}
+.sky-cloud--one{width:42px;top:-10px;inset-inline-start:-4px;opacity:.55;}
+.sky-cloud--two{width:30px;bottom:1px;inset-inline-start:58%;opacity:.4;animation-duration:8s;animation-delay:-3s;}
+.sky-cloud--three{width:38px;top:42%;inset-inline-end:-6px;opacity:.5;animation-duration:7s;animation-delay:-5s;}
+
+.sky-spark{width:10px;animation:sky-twinkle 2.6s ease-in-out infinite;}
+.sky-spark--one{top:8px;inset-inline-start:46%;}
+.sky-spark--two{width:7px;bottom:6px;inset-inline-start:12%;animation-delay:-.9s;}
+.sky-spark--three{width:8px;top:14px;inset-inline-end:10%;animation-delay:-1.7s;}
+
+/* The track is as wide as the sentence, so the flight scales with any language */
+.sky-flight{top:-4px;left:0;right:0;direction:ltr;animation:sky-fly var(--sky-flight-time) linear infinite;}
+.sky-plane{
+  position:relative;display:block;width:18px;
+  animation:sky-bob 1.8s ease-in-out infinite alternate;
+}
+.sky-plane::after{ /* dashed trail behind the plane */
+  content:'';position:absolute;top:55%;left:100%;width:34px;
+  border-top:1.5px dashed rgba(255,255,255,.6);
+  -webkit-mask-image:linear-gradient(90deg,#000,transparent);
+          mask-image:linear-gradient(90deg,#000,transparent);
+}
+/* English reads left-to-right: mirror the whole flight */
+html[dir="ltr"] .sky-flight{transform-origin:center;animation-name:sky-fly-ltr;}
+
+/* ---------- Motion ---------- */
+@keyframes sky-ripple{from{transform:scale(.6);opacity:.9;}to{transform:scale(2);opacity:0;}}
+@keyframes sky-drift{from{transform:translate3d(-7px,0,0);}to{transform:translate3d(7px,-3px,0);}}
+@keyframes sky-twinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.2;}50%{transform:scale(1) rotate(45deg);opacity:1;}}
+@keyframes sky-bob{from{transform:translateY(2px) rotate(-4deg);}to{transform:translateY(-3px) rotate(5deg);}}
+@keyframes sky-fly{
+  0%{transform:translateX(100%);opacity:0;}
+  12%,70%{opacity:1;}
+  85%,100%{transform:translateX(0);opacity:0;}
+}
+@keyframes sky-fly-ltr{
+  0%{transform:translateX(-100%) scaleX(-1);opacity:0;}
+  12%,70%{opacity:1;}
+  85%,100%{transform:translateX(0) scaleX(-1);opacity:0;}
+}
+
+/* ---------- Performance & accessibility ---------- */
+.hero.is-offscreen .eyebrow--sky *,
+.hero.is-offscreen .eyebrow--sky *::after{animation-play-state:paused;}
+
+/* Kept moving in "lite" mode too: only transform/opacity on tiny layers, nearly free */
+
+@media (prefers-reduced-motion: reduce){
+  .eyebrow--sky *,.eyebrow--sky *::after{animation:none !important;}
+  .eyebrow--sky .sky-flight,.eyebrow--sky .blink::after{display:none;}
+}
